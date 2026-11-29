@@ -2,6 +2,21 @@
   "issues": [
     {
       "type": "daily",
+      "date": "2026-11-28",
+      "url": "issues/daily/2026/11/2026-11-28.html",
+      "headline": "Model files on Hugging Face hid orders for agents",
+      "tags": ["Hugging Face", "DeepSeek", "Natural", "Perplexity", "Google", "Anthropic", "China Telecom", "Ant Group", "InternLM"],
+      "stories": [
+        {"label": "Model files carry hidden orders", "text": "A scan finds malware hidden in models shared on Hugging Face.", "image": {"src": "assets/covers/2026-11-28-0.jpg", "thumb": "assets/covers/2026-11-28-0.sm.jpg", "alt": "Diagram of a model file with a poisoned chat template and malware after the last tensor", "credit": "Malspark", "credit_url": "https://malspark.com/blog/malicious-gguf-models-hugging-face/"}},
+        {"label": "DeepSeek pays for a safety test", "text": "DeepSeek paid an outside firm to test V4 Pro's safety.", "image": {"src": "assets/art/2026-11-28-1.jpg", "thumb": "assets/art/2026-11-28-1.sm.jpg", "alt": "", "art": true}},
+        {"label": "Voice agents take card payments", "text": "Natural lets AI phone agents take card payments mid-call.", "image": {"src": "assets/art/2026-11-28-2.jpg", "thumb": "assets/art/2026-11-28-2.sm.jpg", "alt": "", "art": true}},
+        {"label": "Search the web as it was", "text": "Perplexity lets agents search the web as it looked in the past.", "image": {"src": "assets/art/2026-11-28-3.jpg", "thumb": "assets/art/2026-11-28-3.sm.jpg", "alt": "", "art": true}},
+        {"label": "Antigravity splits planner and doer", "text": "Google upgrades the models in Antigravity, its coding app.", "image": {"src": "assets/art/2026-11-28-4.jpg", "thumb": "assets/art/2026-11-28-4.sm.jpg", "alt": "", "art": true}}
+      ],
+      "deck": "Also: DeepSeek pays for an outside safety test, phone agents can now take payment, Perplexity freezes the web for testing, and Antigravity splits planning from doing."
+    },
+    {
+      "type": "daily",
       "date": "2026-11-27",
       "url": "issues/daily/2026/11/2026-11-27.html",
       "headline": "Claude gets too cautious on long tasks, Anthropic says",
