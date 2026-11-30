@@ -2,6 +2,20 @@
   "issues": [
     {
       "type": "daily",
+      "date": "2026-11-29",
+      "url": "issues/daily/2026/11/2026-11-29.html",
+      "headline": "Amazon's cloud desktops now come with an AI agent",
+      "tags": ["Amazon", "Anthropic", "Stripe", "PayPal", "Microsoft", "Google", "Rocket", "Axiom Math"],
+      "stories": [
+        {"label": "An agent in every desktop", "text": "AWS puts an AI agent inside each Amazon WorkSpaces cloud desktop.", "image": {"src": "assets/art/2026-11-29-0.jpg", "thumb": "assets/art/2026-11-29-0.sm.jpg", "alt": "", "art": true}},
+        {"label": "One sign-in layer for agents", "text": "AWS previews a broker that signs agents into Salesforce, Snowflake and Azure.", "image": {"src": "assets/art/2026-11-29-1.jpg", "thumb": "assets/art/2026-11-29-1.sm.jpg", "alt": "", "art": true}},
+        {"label": "Gemini helps build Gemini", "text": "Google DeepMind's chief says AI self-improvement drove Gemini's gains.", "image": {"src": "assets/art/2026-11-29-2.jpg", "thumb": "assets/art/2026-11-29-2.sm.jpg", "alt": "", "art": true}},
+        {"label": "Cryptographers prepare for AI breaks", "text": "21 cryptographers form a group to handle code-breaking advances.", "image": {"src": "assets/art/2026-11-29-3.jpg", "thumb": "assets/art/2026-11-29-3.sm.jpg", "alt": "", "art": true}}
+      ],
+      "deck": "Amazon also offers to sign agents into other companies' apps, Google's AI chief credits AI that improves itself, and code-breaking experts brace for AI results."
+    },
+    {
+      "type": "daily",
       "date": "2026-11-28",
       "url": "issues/daily/2026/11/2026-11-28.html",
       "headline": "Model files on Hugging Face hid orders for agents",
