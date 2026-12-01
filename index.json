@@ -2,6 +2,21 @@
   "issues": [
     {
       "type": "daily",
+      "date": "2026-11-30",
+      "url": "issues/daily/2026/11/2026-11-30.html",
+      "headline": "Anthropic pushes its next model to January for safety",
+      "tags": ["Anthropic", "OpenAI", "Amazon", "SpaceX", "Cursor", "Slack", "Salesforce", "Apple", "Nvidia", "Mistral AI", "GitHub", "Microsoft", "Google", "StepFun", "ByteDance", "Tencent", "Reflection AI"],
+      "stories": [
+        {"label": "Anthropic slows its next model", "text": "Anthropic's CEO delays the next Claude training run and asks for laws.", "image": {"src": "assets/art/2026-11-30-0.jpg", "thumb": "assets/art/2026-11-30-0.sm.jpg", "alt": "", "art": true}},
+        {"label": "OpenAI proposes capability limits", "text": "OpenAI proposes limits on how far AI may outsmart people.", "image": {"src": "assets/art/2026-11-30-1.jpg", "thumb": "assets/art/2026-11-30-1.sm.jpg", "alt": "", "art": true}},
+        {"label": "AWS builds office apps for agents", "text": "AWS adds spreadsheets and slides that agents edit alongside people.", "image": {"src": "assets/art/2026-11-30-2.jpg", "thumb": "assets/art/2026-11-30-2.sm.jpg", "alt": "", "art": true}},
+        {"label": "Cursor becomes Grok Build", "text": "Cursor is renamed Grok Build under SpaceX.", "image": {"src": "assets/art/2026-11-30-3.jpg", "thumb": "assets/art/2026-11-30-3.sm.jpg", "alt": "", "art": true}},
+        {"label": "Slack standardizes agent sign-in", "text": "Slack gives outside apps and agents one way to connect accounts.", "image": {"src": "assets/art/2026-11-30-4.jpg", "thumb": "assets/art/2026-11-30-4.sm.jpg", "alt": "", "art": true}}
+      ],
+      "deck": "OpenAI proposes limits of its own, AWS takes on office software, Cursor takes the Grok name, and Slack gives outside agents a standard sign-in."
+    },
+    {
+      "type": "daily",
       "date": "2026-11-29",
       "url": "issues/daily/2026/11/2026-11-29.html",
       "headline": "Amazon's cloud desktops now come with an AI agent",
