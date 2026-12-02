@@ -2,6 +2,21 @@
   "issues": [
     {
       "type": "daily",
+      "date": "2026-12-01",
+      "url": "issues/daily/2026/12/2026-12-01.html",
+      "headline": "Amazon gives away its new model for coding agents",
+      "tags": ["Amazon", "Microsoft", "Nvidia", "CrowdStrike", "Google", "OpenAI", "Anthropic", "Notion", "Salesforce", "ServiceNow", "Slack", "Meta", "xAI", "Z.ai", "Gray Swan", "Ai2", "GitHub"],
+      "stories": [
+        {"label": "AWS re:Invent, day 2 of 5", "text": "Amazon releases Ergo and new agent controls at re:Invent.", "image": {"src": "assets/covers/2026-12-01-0.jpg", "thumb": "assets/covers/2026-12-01-0.sm.jpg", "alt": "Diagram of AWS Greenlight checking an agent&#x27;s actions between the harness and the gateway", "credit": "Amazon", "credit_url": "https://www.aboutamazon.com/news/aws/aws-greenlight-automated-reasoning-ai-agents"}},
+        {"label": "Copilot can now edit other apps", "text": "Copilot's connectors can now change data in outside services.", "image": {"src": "assets/art/2026-12-01-1.jpg", "thumb": "assets/art/2026-12-01-1.sm.jpg", "alt": "", "art": true}},
+        {"label": "One sandbox for agents", "text": "Nvidia and security firms back OpenShell to control agents.", "image": {"src": "assets/art/2026-12-01-2.jpg", "thumb": "assets/art/2026-12-01-2.sm.jpg", "alt": "", "art": true}},
+        {"label": "Antigravity opens to other agents", "text": "Google lets other agents hand tasks to Antigravity.", "image": {"src": "assets/art/2026-12-01-3.jpg", "thumb": "assets/art/2026-12-01-3.sm.jpg", "alt": "", "art": true}},
+        {"label": "AI-assisted attacks hit Canada", "text": "Canada says an AI-assisted attack breached its export permit system.", "image": {"src": "assets/art/2026-12-01-4.jpg", "thumb": "assets/art/2026-12-01-4.sm.jpg", "alt": "", "art": true}}
+      ],
+      "deck": "Also: Copilot starts acting inside other apps, Nvidia and security firms rally around one sandbox for agents, and Google lets other agents run its coding agent."
+    },
+    {
+      "type": "daily",
       "date": "2026-11-30",
       "url": "issues/daily/2026/11/2026-11-30.html",
       "headline": "Anthropic pushes its next model to January for safety",
