@@ -2,6 +2,21 @@
   "issues": [
     {
       "type": "daily",
+      "date": "2026-12-02",
+      "url": "issues/daily/2026/12/2026-12-02.html",
+      "headline": "Salesforce will bill per action for company AI agents",
+      "tags": ["Salesforce", "OpenAI", "Slack", "Anthropic", "Amazon", "Google", "Microsoft", "GitHub", "Subquadratic", "xAI", "SpaceX", "Meta", "Snowflake", "Ora", "Discovery Loop", "Cognition", "Mistral AI", "Perplexity", "Apple", "Cloudflare", "Oracle"],
+      "stories": [
+        {"label": "Agents billed per action", "text": "Salesforce sets what outside AI agents pay to work in its apps.", "image": {"src": "assets/art/2026-12-02-0.jpg", "thumb": "assets/art/2026-12-02-0.sm.jpg", "alt": "", "art": true}},
+        {"label": "Salesforce inside ChatGPT", "text": "Salesforce and OpenAI bring CRM work and dots agents to ChatGPT and Slack.", "image": {"src": "assets/covers/2026-12-02-1.jpg", "thumb": "assets/covers/2026-12-02-1.sm.jpg", "alt": "A dot agent posts campaign and pipeline updates in Salesforce", "credit": "Salesforce", "credit_url": "https://www.salesforce.com/news/press-releases/2026/12/02/chatgptforce-announcement/"}},
+        {"label": "Dots reach ChatGPT Plus", "text": "OpenAI opens its dots agents to ChatGPT Plus subscribers.", "image": {"src": "assets/covers/2026-12-02-2.jpg", "thumb": "assets/covers/2026-12-02-2.sm.jpg", "alt": "Two phone screens show a dot tracking a delivery and its progress", "credit": "OpenAI", "credit_url": "https://openai.com/index/bringing-dots-to-more-people-in-chatgpt"}},
+        {"label": "Claude in your data center", "text": "AWS runs Claude inside customers' own data centers for the first time.", "image": {"src": "assets/covers/2026-12-02-3.jpg", "thumb": "assets/covers/2026-12-02-3.sm.jpg", "alt": "Drawing of a laptop screen with a keyhole", "credit": "Anthropic", "credit_url": "https://claude.com/resources/articles/run-claude-on-premises-via-AWS-AI-factories"}},
+        {"label": "Gemini talks while it works", "text": "Google releases the Gemini 4 Live and Live Translate voice models.", "image": {"src": "assets/covers/2026-12-02-4.jpg", "thumb": "assets/covers/2026-12-02-4.sm.jpg", "alt": "Chart of time to first audio, Gemini 4 Live lowest among voice models", "credit": "Google", "credit_url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/"}}
+      ],
+      "deck": "OpenAI's agents reach Plus subscribers and Salesforce's own records, Claude moves into customers' data centers, and Google's voice model stops making callers wait."
+    },
+    {
+      "type": "daily",
       "date": "2026-12-01",
       "url": "issues/daily/2026/12/2026-12-01.html",
       "headline": "Amazon gives away its new model for coding agents",
