@@ -198,7 +198,7 @@ mark.hl { background: none !important; color: var(--mcf-ink) !important; font-we
 .go { display: inline-block; margin-top: 24px !important; padding: 11px 20px !important; border: 0 !important; border-radius: 999px !important; background: var(--mcf-solid) !important; color: var(--mcf-on-solid) !important; font-size: 15px !important; font-weight: 500 !important; }
 .go:hover { opacity: .86; color: var(--mcf-on-solid) !important; }
 .band strong, .month-name { font-weight: 500 !important; letter-spacing: -0.02em !important; }
-.band-link b, .month-toggle { color: var(--mcf-ink) !important; }
+.month-toggle { color: var(--mcf-ink) !important; }
 .tab { font-size: 16px !important; font-weight: 500 !important; color: var(--mcf-muted) !important; border-bottom: 0 !important; }
 .tab[aria-pressed="true"] { color: var(--mcf-ink) !important; font-weight: 500 !important; }
 .day-num { font-size: 30px !important; font-weight: 500 !important; letter-spacing: -0.03em !important; font-variant-numeric: tabular-nums; }
@@ -265,11 +265,13 @@ mark.hl { background: none !important; color: var(--mcf-ink) !important; font-we
 .go { background: none !important; color: var(--mcf-ink) !important; padding: 0 !important; border-radius: 0 !important; font-size: 16px !important; font-weight: 500 !important; margin-top: 6px !important; }
 .go::after { content: " \203A"; }
 .go:hover { opacity: 1; text-decoration: underline; text-underline-offset: 4px; }
-.band-link { display: flex !important; flex-direction: column; align-items: center !important; justify-content: center; text-align: center; gap: 14px; margin: 36px 0 12px !important; padding: 48px 24px !important; border-radius: 20px; background: var(--mcf-panel); }
-.band-link strong { font-size: 14px !important; color: var(--mcf-muted) !important; font-weight: 500 !important; letter-spacing: 0 !important; }
-.band-link span { font-size: clamp(24px, 3.2vw, 34px) !important; font-weight: 500 !important; letter-spacing: -0.03em !important; color: var(--mcf-ink) !important; line-height: 1.15; max-width: 18ch; }
-.band-link b { display: block; margin: 18px auto 0; width: max-content; padding: 10px 18px; border-radius: 999px; background: var(--mcf-chip); font-size: 15px; font-weight: 500 !important; letter-spacing: 0; color: var(--mcf-ink) !important; }
-.band-link b::before { content: "Open Trends "; }
+/* The Trends section follows the page's pattern: a section head, a picture, a label, a title and a
+   text link, as for the latest issue. No panel of its own (Shashank, December 4, 2026: the card in
+   its own casing "is breaking the overall site template"). Its picture is a drawing of hairlines
+   and dots made for the page, so it has no tile, no corners and no crop, and it stays a readable
+   size on a wide screen. */
+.feature-trends .cover-fig { margin: 0; max-width: 560px; }
+.feature-trends .cover-fig img { aspect-ratio: auto !important; object-fit: contain !important; border-radius: 0 !important; background: none !important; }
 .controls { border-bottom: 0 !important; }
 .month { padding-top: 28px !important; }
 .month-head { padding-bottom: 8px !important; }
@@ -297,7 +299,7 @@ h4.story-head { text-transform: none !important; letter-spacing: 0 !important; f
 .day { display: inline-flex !important; width: max-content; }
 
 /* Light weights: headlines 300, titles 400, only labels and key terms 500 (Shashank, November 12, 2026). */
-.lead-headline, .feature-title, .band-link span, .month-name, .band strong, h3.col-heading, h3.sidebar-head, h2.also-heading, h2.trending-heading, .wrap h1, .cover-label { font-weight: 300 !important; letter-spacing: -0.025em !important; }
+.lead-headline, .feature-title, .month-name, .band strong, h3.col-heading, h3.sidebar-head, h2.also-heading, h2.trending-heading, .wrap h1, .cover-label { font-weight: 300 !important; letter-spacing: -0.025em !important; }
 .story-lead, .story-card--wide .story-lead, .research-label a, .row-title, .trend-name, .trend-name a, .mcf-tabs a, .pub-name-ai, .pub-name-brief, .wordmark, .wordmark b, .wm, .wm b, .go, .day-dow, .feature .meta, .issue-nav-link, .signal-item > a:first-child, .mcf-foot strong { font-weight: 400 !important; }
 .story-lead, .story-card--wide .story-lead, .row-title, .research-label a { letter-spacing: -0.015em !important; }
 h4.story-head, .pub-date, .pub-edition, .foot-meta, .foot-wordmark, .mcf-foot-h, .band span, .meta { font-weight: 400 !important; }
@@ -322,11 +324,6 @@ body strong, body b, .story-facts strong, .also-item strong, .take-label, mark.h
 .masthead-right { text-align: left !important; }
 .wrap > header { justify-content: flex-start !important; }
 
-/* The Trends card says what it is (monthly analysis) and shows a picture of it: the ideas rising
-   fastest, drawn by trends.py into assets/trends-card.svg each month. */
-.band-link .band-inset { display: block; width: 100%; max-width: 460px; height: auto; margin: 10px auto 0; border-radius: 14px; box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06), 0 12px 32px rgba(0, 0, 0, 0.07); }
-.band-link > b { margin-top: 8px; }
-@media (max-width: 720px) { .band-link { padding: 32px 16px !important; } }
 
 /* ---- Email sign-up (November 12, 2026) ---- */
 /* Header: the logo on the left, one black Subscribe button on the right, the tabs underneath */
