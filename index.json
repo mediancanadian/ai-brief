@@ -62,8 +62,8 @@
         {"label": "Anthropic data centers", "text": "Anthropic's hiring points to data center plans in Montana, Utah and Ohio"},
         {"label": "Samsung television features", "text": "Samsung's trademark filings point to television features called AI Sports Mode and AI Channel Surf"},
         {"label": "Perplexity legal sales", "text": "Perplexity's hiring points to a sales team dedicated to law firms"},
-        {"label": "Amazon Tenor", "text": "Amazon's trademark filings point to AI toys and home devices under an old phone brand"},
-        {"label": "Nvidia Kicks", "text": "Nvidia's trademark filing points to AI software that teaches children to read"},
+        {"label": "Amazon Tenor", "text": "Amazon's trademark filings point to a separate brand for its own AI toys and home devices"},
+        {"label": "Nvidia Kicks", "text": "Nvidia's trademark filing points to a reading product of its own, next to the speech software it sells to others"},
         {"label": "CoreWeave Miami data center", "text": "CoreWeave's on-site roles point to a data center in Miami"},
         {"label": "Harvey team in Korea", "text": "Harvey's Seoul roles point to its own staff on the ground in Korea"}
       ],
