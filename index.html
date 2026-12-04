@@ -176,7 +176,7 @@
   <div class="band"><strong>Latest</strong><span id="latest-date"></span></div>
   <section class="feature" id="feature" aria-label="Latest issue" hidden></section>
 
-  <a class="band band-link" href="trends.html"><strong>Monthly analysis</strong><span>What is rising in AI, and what is fading</span><img class="band-inset" src="assets/trends-card.svg" width="360" height="292" alt="Chart of the ideas rising fastest in the AI Brief"><b aria-hidden="true">→</b></a>
+  <a class="band band-link" href="trends.html"><strong>Monthly analysis</strong><span>What is next in AI</span><img class="band-inset" src="assets/trends-card.svg" width="360" height="292" alt="Map of where each trend in AI stands, from the lab to the market"><b aria-hidden="true">→</b></a>
 
   <main id="archive">
     <div class="band"><strong>Archive</strong><span id="archive-count"></span></div>
@@ -273,7 +273,7 @@
     var el = document.getElementById('feature'), latest = ofType()[0];
     if (!latest) { el.hidden = true; document.getElementById('latest-date').textContent = ''; return; }
     var names = labels(latest), url = esc(BASE + latest.url);
-    document.getElementById('latest-date').textContent = fmt(latest.date, { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' });
+    document.getElementById('latest-date').textContent = latest.type === 'monthly' ? fmt(latest.date, { month: 'long', year: 'numeric' }) : fmt(latest.date, { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' });
     var art = art0(latest), others = (latest.stories || []).slice(1, 5);
     // only the picture shown here is credited (the topic list with small pictures is hidden in the family look)
     var credits = art && art.credit ? [creditLink(art)] : [];
@@ -292,7 +292,7 @@
         return '<li><span>' + esc(st.label) + '</span>' +
           (st.image ? '<img src="' + esc(src(st.image.thumb || st.image.src)) + '" alt="' + esc(st.image.alt || '') + '" width="64" height="36" loading="lazy">' : '') + '</li>';
       }).join('') + '</ul>' : '') +
-      '<a class="go" href="' + url + '">Read the brief</a></div>';
+      '<a class="go" href="' + url + '">' + (latest.type === 'monthly' ? 'Read the report' : 'Read the brief') + '</a></div>';
     el.hidden = false;
   }
   function row(issue) {
@@ -308,8 +308,8 @@
         '" alt="" width="112" height="63" loading="lazy"></a>' + (art.credit ? '<figcaption>' + creditLink(art) + '</figcaption>' : '') + '</figure>'
       : '';
     return '<li class="row row--' + esc(issue.type) + '"><a href="' + url + '">' +
-      '<span class="day"><span class="day-num">' + day(issue.date).getDate() + '</span>' +
-      '<span class="day-dow">' + esc(fmt(issue.date, { weekday: 'short' })) + '</span></span>' +
+      '<span class="day"><span class="day-num">' + (issue.type === 'monthly' ? esc(fmt(issue.date, { month: 'short' })) : day(issue.date).getDate()) + '</span>' +
+      '<span class="day-dow">' + esc(issue.type === 'monthly' ? fmt(issue.date, { year: 'numeric' }) : fmt(issue.date, { weekday: 'short' })) + '</span></span>' +
       '<span><span class="row-title">' + esc(issue.headline) + '</span>' +
       (topics ? '<span class="row-topics">' + esc(topics) + '</span>' : '') + '</span></a>' + thumb + play + '</li>';
   }

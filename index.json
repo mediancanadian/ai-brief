@@ -2,6 +2,21 @@
   "issues": [
     {
       "type": "daily",
+      "date": "2026-12-03",
+      "url": "issues/daily/2026/12/2026-12-03.html",
+      "headline": "Teams agents can now answer with live, clickable apps",
+      "tags": ["Microsoft", "ByteDance", "MiniMax", "Cognition", "Meta", "Salesforce", "Alibaba", "Google", "GitHub", "Anthropic", "OpenAI", "Baseten", "Mistral AI", "Cloudflare"],
+      "stories": [
+        {"label": "Live apps in Teams chats", "text": "Microsoft lets Teams agents reply with HTML widgets.", "image": {"src": "assets/covers/2026-12-03-0.jpg", "thumb": "assets/covers/2026-12-03-0.sm.jpg", "alt": "Examples of HTML widgets in Teams messages: a deployment status card, a design review board and a trip options card", "credit": "Microsoft", "credit_url": "https://devblogs.microsoft.com/microsoft365dev/html-widgets-in-teams-give-your-agent-a-canvas-not-just-a-reply/"}},
+        {"label": "Agents join Feishu as staff", "text": "ByteDance opens Doubao Work's AI coworkers to companies.", "image": {"src": "assets/art/2026-12-03-1.jpg", "thumb": "assets/art/2026-12-03-1.sm.jpg", "alt": "", "art": true}},
+        {"label": "A giant model off Nvidia", "text": "MiniMax releases M4, its 2.74 trillion parameter model.", "image": {"src": "assets/art/2026-12-03-2.jpg", "thumb": "assets/art/2026-12-03-2.sm.jpg", "alt": "", "art": true}},
+        {"label": "Cognition at $78 billion", "text": "Cognition raises more than $3 billion for Devin.", "image": {"src": "assets/art/2026-12-03-3.jpg", "thumb": "assets/art/2026-12-03-3.sm.jpg", "alt": "", "art": true}},
+        {"label": "Encryption deadline moves up", "text": "Cloudflare pulls its full post-quantum switch forward to 2027.", "image": {"src": "assets/covers/2026-12-03-4.jpg", "thumb": "assets/covers/2026-12-03-4.sm.jpg", "alt": "Cloudflare release art: Project Quantum Leap, Cloudflare will be fully post-quantum in 2027", "credit": "Cloudflare", "credit_url": "https://blog.cloudflare.com/project-quantum-leap/"}}
+      ],
+      "deck": "Also: ByteDance gives its AI coworkers a manager, MiniMax builds a giant model for Chinese chips, Cognition's valuation jumps and Cloudflare speeds up its encryption switch."
+    },
+    {
+      "type": "daily",
       "date": "2026-12-02",
       "url": "issues/daily/2026/12/2026-12-02.html",
       "headline": "Salesforce will bill per action for company AI agents",
@@ -29,6 +44,30 @@
         {"label": "AI-assisted attacks hit Canada", "text": "Canada says an AI-assisted attack breached its export permit system.", "image": {"src": "assets/art/2026-12-01-4.jpg", "thumb": "assets/art/2026-12-01-4.sm.jpg", "alt": "", "art": true}}
       ],
       "deck": "Also: Copilot starts acting inside other apps, Nvidia and security firms rally around one sandbox for agents, and Google lets other agents run its coding agent."
+    },
+    {
+      "type": "monthly",
+      "date": "2026-11-30",
+      "url": "issues/monthly/2026/11/2026-11.html",
+      "headline": "Standards work this autumn points to shared rules for how agents are identified and how they find each other",
+      "tags": [],
+      "stories": [
+        {"label": "Sales push in Europe", "text": "Sales hiring points to AI companies stepping up their sales push in Europe", "image": {"src": "assets/trends/2026-11-map.png", "thumb": "assets/trends/2026-11-map.png", "alt": "Map of where each trend stands, from the lab to the market", "art": true}},
+        {"label": "Agent identity and access", "text": "A working group draft on agent identity points to agents reusing today's identity and access standards"},
+        {"label": "Agent discovery", "text": "A new standards working group points to agents finding each other through the internet's naming system"},
+        {"label": "OpenAI device", "text": "OpenAI's hardware marketing roles point to a consumer device launch in Japan and Korea"},
+        {"label": "OpenAI ad sales in Europe", "text": "OpenAI's Dublin ad roles point to a sales team for mid-sized advertisers in Europe"},
+        {"label": "OpenAI chip names", "text": "OpenAI's trademark filings point to the names of its next chips"},
+        {"label": "Anthropic genetic medicine", "text": "Anthropic's hiring points to a genetic medicine program"},
+        {"label": "Anthropic data centers", "text": "Anthropic's hiring points to data center plans in Montana, Utah and Ohio"},
+        {"label": "Samsung television features", "text": "Samsung's trademark filings point to television features called AI Sports Mode and AI Channel Surf"},
+        {"label": "Perplexity legal sales", "text": "Perplexity's hiring points to a sales team dedicated to law firms"},
+        {"label": "Amazon Tenor", "text": "Amazon's trademark filings point to AI toys and home devices under an old phone brand"},
+        {"label": "Nvidia Kicks", "text": "Nvidia's trademark filing points to AI software that teaches children to read"},
+        {"label": "CoreWeave Miami data center", "text": "CoreWeave's on-site roles point to a data center in Miami"},
+        {"label": "Harvey team in Korea", "text": "Harvey's Seoul roles point to its own staff on the ground in Korea"}
+      ],
+      "deck": "14 trends, each with its evidence."
     },
     {
       "type": "daily",
