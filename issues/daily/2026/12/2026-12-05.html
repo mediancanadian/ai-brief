@@ -1,0 +1,879 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noai, noimageai">
+  <title>AI Brief / Intelligence</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: #f5f4f0;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 48px 24px;
+      font-family: 'Lora', Georgia, serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    :root {
+      --ink:        #1a1917;
+      --ink-muted:  #4a4845;
+      --ink-faint:  #888580;
+      --ink-ghost:  #b8b5b0;
+      --bg:         #fffef9;
+      --bg-surface: #f5f4f0;
+      --border:     rgba(26,25,23,0.12);
+      --border-mid: rgba(26,25,23,0.22);
+      --border-heavy: rgba(26,25,23,0.55);
+      --accent:     #b5451b;
+      --accent-bg:  #fdf2ee;
+      --red-bg:     #fcebeb;
+      --red-border: #f09595;
+      --red-dark:   #791f1f;
+      --red-mid:    #a32d2d;
+      --radius-sm:  6px;
+      --radius-md:  8px;
+    }
+    .brief {
+      background: var(--bg);
+      max-width: 1080px;
+      width: 100%;
+      padding: 40px 56px 56px;
+      border: 0.5px solid var(--border-mid);
+      border-radius: 4px;
+    }
+    .sr-only {
+      position: absolute; width: 1px; height: 1px; padding: 0;
+      margin: -1px; overflow: hidden; clip: rect(0,0,0,0);
+      white-space: nowrap; border: 0;
+    }
+    header[role="banner"] { border-top: 4px solid var(--accent); padding-top: 14px; }
+    .masthead-inner {
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 8px; margin-bottom: 14px;
+    }
+    .pub-eyebrow {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 9px; font-weight: 500;
+      letter-spacing: 0.22em; text-transform: uppercase;
+      color: var(--ink-ghost); display: block; margin-bottom: 6px;
+    }
+    .pub-wordmark { display: flex; align-items: baseline; gap: 10px; }
+    .pub-name-ai {
+      font-family: 'Bebas Neue', Impact, sans-serif;
+      font-size: 52px; letter-spacing: 0.05em; line-height: 1; color: var(--accent);
+    }
+    .pub-name-brief {
+      font-family: 'Bebas Neue', Impact, sans-serif;
+      font-size: 52px; letter-spacing: 0.05em; line-height: 1; color: var(--ink-ghost);
+    }
+    .pub-name-sub {
+      font-family: 'Lora', serif; font-size: 13px; font-weight: 600;
+      letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-muted);
+    }
+    .masthead-right { text-align: right; padding-bottom: 4px; }
+    .pub-date {
+      font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 500;
+      letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-muted);
+      display: block; margin-bottom: 3px;
+    }
+    .pub-edition { font-family: 'Lora', serif; font-size: 11px; font-style: italic; color: var(--ink-faint); }
+    .rule-heavy { height: 1px; background: var(--border-heavy); margin-bottom: 1px; }
+    .rule-light { height: 0.5px; background: var(--border); margin-bottom: 22px; }
+    .lead-section { margin-bottom: 20px; }
+    .brief-audio { margin: 16px 0 28px; }
+    .brief-audio audio { width: 100%; height: 36px; accent-color: var(--accent); }
+    .lead-headline {
+      font-family: 'Lora', serif; font-size: 28px; font-weight: 600;
+      line-height: 1.25; letter-spacing: -0.01em; color: var(--ink); margin-bottom: 16px;
+    }
+    .lead-deck {
+      font-size: 16.5px; line-height: 1.7; font-style: italic; font-weight: 400;
+      color: var(--ink-muted); padding-left: 16px; border-left: 3px solid var(--accent);
+    }
+    .content-grid {
+      display: grid; grid-template-columns: minmax(0, 1fr) 260px; gap: 40px; margin-bottom: 28px;
+      align-items: start;
+    }
+    /* The sidebar sits beside the stories only when there is room for both; below that it follows them. */
+    @media (max-width: 900px) {
+      .content-grid { grid-template-columns: 1fr; gap: 28px; }
+      .sidebar { border-left: none; border-top: 0.5px solid var(--border-mid); padding-left: 0; padding-top: 20px; position: static; }
+    }
+    @media (max-width: 600px) {
+      body { padding: 16px; }
+      .brief { padding: 24px 20px 32px; }
+      .content-grid { grid-template-columns: 1fr; }
+      .sidebar { border-left: none; border-top: 0.5px solid var(--border-mid); padding-left: 0; padding-top: 20px; align-self: auto; }
+      .theme-grid, .theme-grid.count-4, .theme-grid.count-5, .theme-grid.count-6 { grid-template-columns: 1fr; }
+    }
+    h3.col-heading {
+      font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 600;
+      letter-spacing: 0.22em; text-transform: uppercase; color: var(--accent);
+      margin-bottom: 14px; display: flex; align-items: center; gap: 10px;
+    }
+    h3.col-heading::after { content: ''; flex: 1; height: 0.5px; background: var(--border); }
+    .body-p { font-size: 15px; line-height: 1.78; color: var(--ink); margin-bottom: 14px; }
+    .body-p:last-child { margin-bottom: 0; }
+    .body-p a, .research-desc a, .signal-p a, .signal-item a {
+      color: var(--ink); text-decoration: underline;
+      text-decoration-color: var(--border-mid); text-underline-offset: 3px;
+    }
+    .body-ul { font-size: 15px; line-height: 1.78; color: var(--ink); margin: 0 0 14px 0; padding-left: 18px; }
+    .body-ul li { margin-bottom: 6px; }
+    .body-ul li:last-child { margin-bottom: 0; }
+    .body-ul a { color: var(--ink); text-decoration: underline; text-decoration-color: var(--border-mid); text-underline-offset: 3px; }
+    .sidebar { border-left: 0.5px solid var(--border-mid); padding-left: 20px; align-self: start; position: sticky; top: 24px; }
+    .sidebar-section { margin-bottom: 24px; }
+    .sidebar-section:last-child { margin-bottom: 0; }
+    h3.sidebar-head {
+      font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 600;
+      letter-spacing: 0.2em; text-transform: uppercase; color: var(--accent);
+      padding-bottom: 8px; border-bottom: 0.5px solid var(--border); margin-bottom: 12px;
+    }
+    .research-list { list-style: none; }
+    .research-item { margin-bottom: 14px; padding-bottom: 14px; border-bottom: 0.5px solid var(--border); }
+    .research-item:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+    .research-label a {
+      font-family: 'Lora', serif; font-size: 13.5px; font-weight: 600; color: var(--ink);
+      line-height: 1.4; margin-bottom: 4px; display: block;
+      text-decoration: underline; text-decoration-color: var(--border-mid); text-underline-offset: 3px;
+    }
+    .research-desc { font-size: 13px; line-height: 1.6; color: var(--ink-muted); }
+    .signal-p { font-size: 13px; line-height: 1.65; color: var(--ink-muted); }
+    .signal-list { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+    .signal-item { font-size: 13px; line-height: 1.55; color: var(--ink-muted); padding-left: 12px; border-left: 2px solid var(--border-mid); }
+    .also-section { border-top: 0.5px solid var(--border-mid); padding-top: 20px; margin-bottom: 28px; }
+    h2.also-heading {
+      font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 600;
+      letter-spacing: 0.2em; text-transform: uppercase; color: var(--accent);
+      display: flex; align-items: center; gap: 10px; margin-bottom: 14px;
+    }
+    h2.also-heading::before { content: ''; display: inline-block; width: 20px; height: 2px; background: var(--accent); }
+    .also-list { list-style: none; column-count: 2; column-gap: 32px; }
+    @media (max-width: 600px) { .also-list { column-count: 1; } }
+    .also-item {
+      font-size: 13px; line-height: 1.6; color: var(--ink);
+      padding: 5px 0; border-bottom: 0.5px solid var(--border);
+      break-inside: avoid;
+    }
+    .also-item:last-child { border-bottom: none; }
+    .also-item strong { color: var(--ink); font-weight: 600; }
+    .also-item a { color: var(--ink); text-decoration: underline; text-decoration-color: var(--border-mid); text-underline-offset: 2px; }
+    /* Weekly themed "Also in AI" */
+    .also-themes { display: flex; flex-direction: column; gap: 20px; }
+    .also-theme { }
+    h3.also-theme-heading {
+      font-family: 'JetBrains Mono', monospace; font-size: 9px; font-weight: 600;
+      letter-spacing: 0.18em; text-transform: uppercase; color: var(--ink-muted);
+      margin-bottom: 6px;
+    }
+    /* Expand / collapse */
+    details.expand-more { margin-top: 4px; }
+    details.expand-more summary {
+      font-family: 'JetBrains Mono', monospace; font-size: 9.5px; font-weight: 500;
+      letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent);
+      cursor: pointer; list-style: none; padding: 4px 0; -webkit-user-select: none; user-select: none;
+    }
+    details.expand-more summary::-webkit-details-marker { display: none; }
+    details.expand-more summary::before { content: '+ '; }
+    details.expand-more[open] summary::before { content: '- '; }
+    details.expand-more .also-list { margin-top: 4px; }
+    details.expand-more .research-list { margin-top: 8px; }
+    .stories-grid {
+      display: grid; grid-template-columns: 1fr;
+      gap: 14px;
+    }
+    @media (max-width: 600px) { .stories-grid { grid-template-columns: 1fr; } }
+    .story-card {
+      background: var(--bg); border-radius: 10px; overflow: hidden;
+      box-shadow: 0 1px 3px rgba(26,25,23,0.07), 0 1px 8px rgba(26,25,23,0.04);
+      border: 0.5px solid var(--border); display: flex; flex-direction: column;
+      transition: box-shadow 0.15s;
+    }
+    .story-card:hover { box-shadow: 0 4px 16px rgba(26,25,23,0.11); }
+    .story-card--wide { grid-column: 1 / -1; }
+    /* A story may carry the image its announcer published, shown whole and credited,
+       always across the top of its card. Cards read top to bottom: no floats, no inner columns. */
+    .story-card-media { margin: 0; padding: 14px 16px 0; }
+    .story-card-img { display: block; width: auto; max-width: 100%; height: auto; max-height: 220px; margin: 0 auto; border-radius: 6px; }
+    .story-card--wide .story-card-img { max-height: 280px; }
+    .story-card-credit {
+      font-family: 'JetBrains Mono', monospace; font-size: 7.5px; letter-spacing: 0.04em;
+      color: var(--ink-faint); padding-top: 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .story-card-credit a { color: inherit; text-decoration: underline; text-decoration-color: var(--border); text-underline-offset: 2px; }
+    .story-card-body { padding: 14px 16px; flex: 1; }
+    h4.story-head {
+      font-family: 'JetBrains Mono', monospace; font-size: 8.5px; font-weight: 500;
+      letter-spacing: 0.18em; text-transform: uppercase; color: var(--accent);
+      margin-bottom: 7px;
+    }
+    .story-lead {
+      font-family: 'Lora', serif; font-size: 13.5px; font-weight: 600;
+      line-height: 1.5; color: var(--ink);
+    }
+    .story-lead a { color: var(--ink); text-decoration: underline; text-decoration-color: var(--border-mid); text-underline-offset: 3px; }
+    .story-facts {
+      list-style: none; padding: 0; margin: 10px 0 0;
+      border-top: 0.5px solid var(--border); padding-top: 8px;
+    }
+    .story-facts li {
+      font-size: 12px; line-height: 1.55; color: var(--ink-muted);
+      padding: 3px 0 3px 13px; position: relative;
+    }
+    .story-facts li::before {
+      content: '.'; position: absolute; left: 2px;
+      color: var(--accent); font-size: 14px; line-height: 1.2;
+    }
+    .story-facts a { color: var(--ink-muted); text-decoration: underline; text-decoration-color: var(--border); text-underline-offset: 2px; }
+    /* The PM take: its own block under the details, never inline. */
+    .take-label {
+      display: block; font-family: 'JetBrains Mono', monospace; font-size: 8.5px; font-weight: 600;
+      letter-spacing: 0.16em; text-transform: uppercase; color: var(--accent); margin-bottom: 3px;
+    }
+    .story-take {
+      margin-top: 10px; padding: 9px 12px 10px; background: var(--accent-bg);
+      border-left: 3px solid var(--accent); border-radius: 0 6px 6px 0;
+      font-size: 12.5px; line-height: 1.55; color: var(--ink);
+    }
+    .story-card--wide .story-lead { font-size: 15px; }
+    .story-facts li { font-size: 13px; }
+    .story-take { font-size: 13.5px; }
+    .research-take {
+      margin-top: 7px; padding: 1px 0 1px 10px; border-left: 2px solid var(--accent);
+      font-size: 12.5px; line-height: 1.55; color: var(--ink); font-style: normal;
+    }
+    .research-link { margin-top: 6px; font-size: 12.5px; }
+    .research-link a { color: var(--ink); font-weight: 600; text-decoration: underline; text-decoration-color: var(--border-mid); text-underline-offset: 3px; }
+    /* Emphasis: bold for the term that names the point, one highlight for the figure that carries it. */
+    .story-facts strong, .research-desc strong, .research-take strong, .signal-item strong { color: var(--ink); font-weight: 600; }
+    mark.hl { background: linear-gradient(transparent 52%, #f6d5c6 52%); color: var(--ink); font-weight: 600; padding: 0 1px; }
+    .signal-item > a:first-child { font-weight: 600; }
+    .trending-section { border-top: 0.5px solid var(--border-mid); padding-top: 20px; margin-bottom: 32px; }
+    h2.trending-heading {
+      font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 600;
+      letter-spacing: 0.2em; text-transform: uppercase; color: var(--accent);
+      display: flex; align-items: center; gap: 10px; margin-bottom: 16px;
+    }
+    h2.trending-heading::before { content: ''; display: inline-block; width: 20px; height: 2px; background: var(--accent); }
+    .trend-items {
+      list-style: none;
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+      border-top: 0.5px solid var(--border);
+    }
+    .trend-item {
+      display: flex; align-items: center; gap: 10px;
+      padding: 11px 12px; border-bottom: 0.5px solid var(--border);
+    }
+    .trend-item .trend-rank { min-width: 22px; flex-shrink: 0; }
+    .trend-item .trend-main { flex: 1; min-width: 0; }
+    .trend-item .trend-votes { flex-shrink: 0; }
+    .trend-item:nth-child(odd) { border-right: 0.5px solid var(--border); padding-left: 0; }
+    .trend-item:nth-child(even) { padding-right: 0; }
+    @media (max-width: 600px) {
+      .trend-items { grid-template-columns: 1fr; }
+      .trend-item { padding: 11px 0; }
+      .trend-item:nth-child(odd) { border-right: none; }
+    }
+    .trend-thumb {
+      width: 32px; height: 32px; border-radius: 8px; object-fit: cover;
+      flex-shrink: 0; border: 0.5px solid var(--border);
+    }
+    .trend-rank {
+      font-family: 'JetBrains Mono', monospace; font-size: 10px;
+      color: var(--ink-ghost); text-align: right;
+    }
+    .trend-main { min-width: 0; }
+    .trend-name {
+      font-family: 'Lora', serif; font-size: 13.5px; font-weight: 600;
+      color: var(--ink); display: block; margin-bottom: 2px;
+    }
+    .trend-name a {
+      color: var(--ink); text-decoration: underline;
+      text-decoration-color: var(--border-mid); text-underline-offset: 3px;
+    }
+    .trend-why {
+      font-family: 'Lora', serif; font-size: 12px; font-style: italic;
+      color: var(--ink-muted); display: block;
+    }
+    .trend-votes {
+      font-family: 'JetBrains Mono', monospace; font-size: 10px;
+      color: var(--ink-ghost); white-space: nowrap;
+    }
+    .issue-nav {
+      max-width: 1080px; width: 100%; margin: 16px auto 0;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 12px 0;
+    }
+    .issue-nav-link {
+      font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 500;
+      letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-muted);
+      text-decoration: none;
+    }
+    .issue-nav-link:hover { color: var(--accent); }
+    .issue-nav-index { color: var(--ink-ghost); }
+    footer[role="contentinfo"] {
+      display: flex; justify-content: space-between; align-items: center;
+      border-top: 2px solid var(--ink); padding-top: 10px; flex-wrap: wrap; gap: 8px;
+    }
+    .foot-wordmark {
+      font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 500;
+      letter-spacing: 0.18em; text-transform: uppercase; color: var(--ink-ghost);
+    }
+    .foot-meta {
+      font-family: 'JetBrains Mono', monospace; font-size: 9px;
+      letter-spacing: 0.1em; color: var(--ink-ghost); text-transform: uppercase;
+    }
+    .media-figure {
+      margin: 20px 0; border-radius: var(--radius-sm); overflow: hidden;
+      border: 0.5px solid var(--border-mid);
+    }
+    .media-figure img {
+      display: block; width: 100%; height: auto; max-height: 320px;
+      object-fit: cover;
+    }
+    .media-caption {
+      font-family: 'JetBrains Mono', monospace; font-size: 10px;
+      color: var(--ink-ghost); padding: 8px 12px;
+      background: var(--bg-surface); letter-spacing: 0.05em;
+    }
+    .media-video {
+      margin: 20px 0; border-radius: var(--radius-sm); overflow: hidden;
+      border: 0.5px solid var(--border-mid);
+      position: relative; padding-bottom: 56.25%; height: 0;
+    }
+    .media-video iframe {
+      position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0;
+    }
+    .link-card {
+      display: flex; align-items: flex-start; gap: 12px;
+      border: 0.5px solid var(--border-mid); border-radius: var(--radius-md);
+      background: var(--bg); padding: 12px 14px; margin: 12px 0;
+      text-decoration: none; color: inherit;
+      transition: border-color 0.15s;
+    }
+    .link-card:hover { border-color: var(--border-heavy); }
+    .link-card-body { min-width: 0; }
+    .link-card-domain {
+      font-family: 'JetBrains Mono', monospace; font-size: 9px;
+      letter-spacing: 0.15em; text-transform: uppercase;
+      color: var(--ink-ghost); margin-bottom: 4px; display: block;
+    }
+    .link-card-title {
+      font-family: 'Lora', serif; font-size: 13px; font-weight: 600;
+      color: var(--ink); line-height: 1.4; display: block; margin-bottom: 3px;
+    }
+    .link-card-desc {
+      font-size: 12px; color: var(--ink-muted); line-height: 1.5;
+      font-style: italic; display: block;
+    }
+  </style>
+<!-- family:css --><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300..600&display=swap"><link rel="stylesheet" href="../../../../assets/family/family.css?v=25116b91cd"><!-- /family:css -->
+</head>
+<body>
+<!-- family:header -->
+<nav class="mcf-head mcf-issue" aria-label="The Median Canadian">
+  <div class="mcf-top"><a class="mcf-logo" href="https://mediancanadian.ca/"><img class="mcf-logo-light" src="../../../../assets/family/logo.png" alt="The Median Canadian" width="144" height="46"><img class="mcf-logo-dark" src="../../../../assets/family/logo-dark.png" alt="" width="144" height="46"></a></div>
+  <div class="mcf-tabs"><a href="https://mediancanadian.ca/"><span class="mcf-dot" aria-hidden="true"></span>The Median Canadian</a><a href="../../../../" aria-current="page"><span class="mcf-dot mcf-dot-ai" aria-hidden="true"></span>AI Brief</a></div>
+</nav>
+<!-- /family:header -->
+<article class="brief" aria-label="AI Brief newsletter">
+
+  <header role="banner">
+    <div class="masthead-inner">
+      <div class="pub-wordmark">
+        <span class="pub-name-ai">AI</span>
+        <span class="pub-name-brief">Brief</span>
+      </div>
+      <div class="masthead-right">
+        <time class="pub-date" datetime="2026-12-05">December 5, 2026</time>
+        <span class="pub-edition">Saturday edition</span>
+      </div>
+    </div>
+    <div class="rule-heavy" role="separator" aria-hidden="true"></div>
+    <div class="rule-light" role="separator" aria-hidden="true"></div>
+  </header>
+
+  <main>
+
+    <section class="lead-section" aria-labelledby="lead-heading">
+      <h2 class="lead-headline" id="lead-heading">OpenAI and Anthropic models find flaws in encryption</h2>
+      <p class="lead-deck">Also: Copilot builds small apps on Windows PCs, an OpenAI model claims a famous math disproof, Chrome dates the end of trust for common certificates, F5 buys an agent security firm, and the full re:Invent recap.</p>
+    </section>
+
+    <div class="content-grid">
+      <section aria-labelledby="matters-heading">
+        <h3 class="col-heading" id="matters-heading">What matters today</h3>
+        <div class="stories-grid">
+
+          <div class="story-card story-card--wide story-card--media">
+            <figure class="story-card-media story-card-media--art">
+              <img class="story-card-img" src="../../../../assets/art/2026-12-05-0.jpg" alt="" width="1200" height="675" loading="lazy">
+            </figure>
+            <div class="story-card-body">
+              <h4 class="story-head">Labs find encryption flaws</h4>
+              <p class="story-lead"><a href="https://www.anthropic.com/news/joint-statement-cryptography">OpenAI and Anthropic confirm their models found weaknesses in cryptography</a>.</p>
+              <ul class="story-facts">
+                <li><strong>The finding:</strong> testing unreleased models, each lab separately found weaknesses in the math behind some internet cryptography; NIST's <strong>post-quantum standards</strong> are not affected.</li>
+                <li><strong>New deadline:</strong> both now move their own systems to post-quantum cryptography <mark>by the first half of 2027</mark>, not several years out; methods and timelines stay private.</li>
+              </ul>
+              <div class="story-take"><span class="take-label">Why it matters</span>The labs selling the models now find the holes first and decide what the public learns. Products built on current encryption should plan for the labs' 2027 date, not a far-off quantum computer.</div>
+            </div>
+          </div>
+
+          <div class="story-card story-card--media">
+            <figure class="story-card-media">
+              <span class="story-card-frame" style="background-image: url('../../../../assets/art/2026-12-05-1.jpg')"><img class="story-card-img" src="../../../../assets/covers/2026-12-05-1.jpg" alt="The Copilot app on Windows with the Code tab open, asking what to build"></span>
+              <figcaption class="story-card-credit">Image: <a href="https://blogs.windows.com/windows-insider/2026/12/04/copilot-code-preview-now-available-to-windows-insiders-build-the-tool-youve-been-wishing-for/">Microsoft</a></figcaption>
+            </figure>
+            <div class="story-card-body">
+              <h4 class="story-head">Copilot builds your tools</h4>
+              <p class="story-lead"><a href="https://blogs.windows.com/windows-insider/2026/12/04/copilot-code-preview-now-available-to-windows-insiders-build-the-tool-youve-been-wishing-for/">Microsoft opens Copilot Code to Windows Insiders</a>.</p>
+              <ul class="story-facts">
+                <li><strong>What it does:</strong> describe a tool, such as a budget dashboard, and Copilot builds it <mark>on your PC</mark> with a live preview.</li>
+                <li><strong>In preview</strong> since December 4 in the US and Canada on Microsoft 365 Premium or Pro; choose an Anthropic or OpenAI model.</li>
+                <li><strong>Controls:</strong> a sandbox is on by default; it asks before going online, running a command or deleting files.</li>
+              </ul>
+              <div class="story-take"><span class="take-label">Why it matters</span>App building now comes inside a plan people already pay for. A simple tracker or calculator becomes a request to Copilot, so a single-purpose app must offer more than a sentence can ask for.</div>
+            </div>
+          </div>
+
+          <div class="story-card story-card--media">
+            <figure class="story-card-media story-card-media--art">
+              <img class="story-card-img" src="../../../../assets/art/2026-12-05-2.jpg" alt="" width="1200" height="675" loading="lazy">
+            </figure>
+            <div class="story-card-body">
+              <h4 class="story-head">A model claims a math first</h4>
+              <p class="story-lead"><a href="https://github.com/openai/math/blob/main/preprints/Exotic-four-spheres-detected-by-Khovanov-homology-December-4-2026/paper.pdf">OpenAI posts a claimed disproof of the smooth 4D Poincaré conjecture</a>.</p>
+              <ul class="story-facts">
+                <li><strong>The claim:</strong> an unnamed internal model wrote six manuscripts and a Lean proof of the main theorem, posted December 4; outside experts have not checked them yet.</li>
+                <li><strong>Missed result:</strong> outside researchers found a late-November OpenAI paper also proved a <mark>circuit bound open since the 1970s</mark> (<a href="https://www.newscientist.com/article/2602472-openai-solved-a-huge-problem-in-computer-science-and-didnt-even-notice/">reported Dec 4</a>).</li>
+              </ul>
+              <div class="story-take"><span class="take-label">Why it matters</span>Labs now publish results faster than anyone can check them; the bigger one sat unnoticed in a side step. Checking, by formal proof or by experts, becomes the scarce part of AI research.</div>
+            </div>
+          </div>
+
+          <div class="story-card story-card--media">
+            <figure class="story-card-media story-card-media--art">
+              <img class="story-card-img" src="../../../../assets/art/2026-12-05-3.jpg" alt="" width="1200" height="675" loading="lazy">
+            </figure>
+            <div class="story-card-body">
+              <h4 class="story-head">Chrome sets a certificate deadline</h4>
+              <p class="story-lead"><a href="https://blog.google/security/keeping-https-connections-safe-in-chrome/">Chrome will stop trusting P-256 certificate authority keys</a>.</p>
+              <ul class="story-facts">
+                <li><strong>From March 15, 2027:</strong> visitors to a site whose certificate chains to an ECDSA P-256 authority key see a <mark>full-page warning</mark>; Google announced it on December 3.</li>
+                <li><strong>The fix:</strong> a new certificate from an authority without a P-256 key; Google also urges moving server keys off P-256 and turning on hybrid ML-KEM key exchange.</li>
+              </ul>
+              <div class="story-take"><span class="take-label">Why it matters</span>Google turns the encryption worry into a date every website must meet. Products that issue or pin their own certificates, agent endpoints and webhooks included, have until March to replace them.</div>
+            </div>
+          </div>
+
+          <div class="story-card story-card--media">
+            <figure class="story-card-media story-card-media--art">
+              <img class="story-card-img" src="../../../../assets/art/2026-12-05-4.jpg" alt="" width="1200" height="675" loading="lazy">
+            </figure>
+            <div class="story-card-body">
+              <h4 class="story-head">F5 buys agent security</h4>
+              <p class="story-lead"><a href="https://www.f5.com/company/news/press-releases/f5-to-acquire-ai-agent-security-leader-zenity">F5 agrees to buy Zenity, which secures companies' AI agents</a>.</p>
+              <ul class="story-facts">
+                <li><strong>The deal:</strong> about <mark>$700 million</mark> in cash, announced December 3; closing expected in F5's fiscal second quarter of 2027, pending approvals.</li>
+                <li><strong>The fit:</strong> Zenity tracks what each agent is meant to do; F5 already secures the apps, APIs and models those agents call.</li>
+              </ul>
+              <div class="story-take"><span class="take-label">Why it matters</span>Security makers are buying into agents because an agent acting with an employee's rights looks like normal traffic. Agent builders will meet checks that judge each action against the agent's job.</div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <aside class="sidebar" aria-label="Supporting intelligence">
+        <section class="sidebar-section">
+          <h3 class="sidebar-head">Research worth watching</h3>
+          <ul class="research-list">
+            <li class="research-item">
+              <span class="research-label"><a href="https://microsoft.github.io/FreeHand/">Agent harnesses that decide less win</a></span>
+              <p class="research-desc">Microsoft's Freehand gives a model only a shell, its own memory and a cost meter. It beat Codex, Claude Code and Gemini CLI in <strong>all 11 settings</strong>, by 5.1 points at 49% lower cost.</p>
+              <p class="research-take research-take--bar"><span class="take-label">Why it matters</span>Strong models now do better with fewer built-in rules; weaker models still gain from them.</p>
+              <p class="research-link"><a href="https://microsoft.github.io/FreeHand/">Read the research &rarr;</a></p>
+            </li>
+            <li class="research-item">
+              <span class="research-label"><a href="https://www.minimax.io/blog/finance-last-exam">AI finance work fails the senior review</a></span>
+              <p class="research-desc">MiniMax and about 40 bankers and investors built 28 real desk tasks with red-line checks. Scores fell 19.8 to 24.8 points once those applied; <strong>no model reached 40 of 100</strong>.</p>
+              <p class="research-take research-take--bar"><span class="take-label">Why it matters</span>Partial-credit scores hide the one mistake that gets work rejected; test against your users' red lines.</p>
+              <p class="research-link"><a href="https://www.minimax.io/blog/finance-last-exam">Read the research &rarr;</a></p>
+            </li>
+            <li class="research-item">
+              <span class="research-label"><a href="https://huggingface.co/papers/2612.06137">Agent guards that ask questions</a></span>
+              <p class="research-desc">PrismGuard keeps a running summary of the user's goal and the agent's actions, then answers set safety questions about each tool call. It reached <strong>up to 91% F1</strong> and cut false alarms by up to 23 points.</p>
+              <p class="research-take research-take--bar"><span class="take-label">Why it matters</span>Operators can tune how strict blocking is, or add questions for a new domain, without retraining.</p>
+              <p class="research-link"><a href="https://huggingface.co/papers/2612.06137">Read the paper &rarr;</a></p>
+            </li>
+            <li class="research-item">
+              <span class="research-label"><a href="https://huggingface.co/papers/2612.04946">Coding agents that predict the result</a></span>
+              <p class="research-desc">An edit returns the same message whether or not it fixes the bug. Training agents to forecast whether tests pass and how the program behaves raised task success by <strong>up to 10.4 points</strong>.</p>
+              <p class="research-take research-take--bar"><span class="take-label">Why it matters</span>Agents that check what their change will do, not what the tool said, waste fewer runs.</p>
+              <p class="research-link"><a href="https://huggingface.co/papers/2612.04946">Read the paper &rarr;</a></p>
+            </li>
+          </ul>
+        </section>
+        <section class="sidebar-section">
+          <h3 class="sidebar-head">What developers are debating</h3>
+          <ul class="signal-list">
+            <li class="signal-item"><a href="https://echo.ls/dots-cwc/">An OpenAI Dot made a discovery unasked</a>: a user's always-on agent found a 633-word code beating a published record of 630, on its own compute, because it knew his interests; 805 points and 415 comments.</li>
+            <li class="signal-item"><a href="https://an.dywa.ng/ecc.html">Did AI rediscover an old NSA attack?</a>: a post argued the elliptic curve weakness behind this week's encryption warnings was known to the NSA for years and resurfaced because language models reproduced it; 886 points and 612 comments.</li>
+            <li class="signal-item"><a href="https://tornikeo.com/your-attention-costs-100k/">Your attention costs $100k</a>: a post showed AI startups paying an agency $100,000, now $200,000, to make launches on X look like they went viral; 1,150 points and 473 comments.</li>
+          </ul>
+        </section>
+      </aside>
+    </div>
+
+    <nav class="trending-section">
+      <h2 class="trending-heading">Top launches yesterday</h2>
+      <ol class="trend-items">
+        <li class="trend-item">
+          <span class="trend-rank">1</span>
+          <img class="trend-thumb" src="https://ph-files.imgix.net/6b5722fc-9e8d-497f-89a3-b39993cf068a.png?auto=format" alt="Clipjack">
+          <span class="trend-main"><a class="trend-name" href="https://clipjack.gg/">Clipjack</a><span class="trend-why">Finds the moments worth posting in a GTA VI stream or recording and cuts them into captioned vertical clips.</span></span>
+        </li>
+        <li class="trend-item">
+          <span class="trend-rank">2</span>
+          <img class="trend-thumb" src="https://ph-files.imgix.net/aa083f4b-ca21-4b5c-97a2-602ac3c0b253.png?auto=format" alt="Wispr Flow Canto-2">
+          <span class="trend-main"><a class="trend-name" href="https://wisprflow.ai/">Wispr Flow Canto-2</a><span class="trend-why">A new speech model behind Wispr Flow's dictation, which Wispr says is about ten times larger than Canto-1.</span></span>
+        </li>
+        <li class="trend-item">
+          <span class="trend-rank">3</span>
+          <img class="trend-thumb" src="https://ph-files.imgix.net/ff3e2acf-884a-4f4c-a383-6edfe3de0d88.png?auto=format" alt="Notion Notetaker">
+          <span class="trend-main"><a class="trend-name" href="https://www.notion.com/releases">Notion Notetaker</a><span class="trend-why">Records and summarizes meetings on Zoom, Meet, Teams and Slack, and files action items with your Notion tasks.</span></span>
+        </li>
+        <li class="trend-item">
+          <span class="trend-rank">4</span>
+          <img class="trend-thumb" src="https://ph-files.imgix.net/c2215f12-1a19-4540-9f2e-c27f670c101f.png?auto=format" alt="CybeDefend Open Source">
+          <span class="trend-main"><a class="trend-name" href="https://cybedefend.com/">CybeDefend Open Source</a><span class="trend-why">Security scanning a coding agent runs as a skill, with an AI check for logic and access flaws proved by an exploit test.</span></span>
+        </li>
+        <li class="trend-item">
+          <span class="trend-rank">5</span>
+          <img class="trend-thumb" src="https://ph-files.imgix.net/04c24918-3340-4f66-8dec-c94c76d915d7.png?auto=format" alt="Toat">
+          <span class="trend-main"><a class="trend-name" href="https://toat.bot/">Toat</a><span class="trend-why">An assistant that runs on its own cloud phone, works in your connected apps and only asks when it needs you.</span></span>
+        </li>
+        <li class="trend-item">
+          <span class="trend-rank">6</span>
+          <img class="trend-thumb" src="https://ph-files.imgix.net/launch-image-uploads/1f19d3b8-b8cb-4aea-ab03-fa0cff9e7344/65fa9cbc7dac79078ba3270682801dd7827abf26fdd21a49cce5d8af80c2cd6c.png?auto=format" alt="Quantum Guard for Mac">
+          <span class="trend-main"><a class="trend-name" href="https://gabeperez.github.io/quantum-guard/">Quantum Guard for Mac</a><span class="trend-why">A free menu bar app that finds where a Mac still uses old key exchange and fixes it with your approval.</span></span>
+        </li>
+      </ol>
+    </nav>
+
+
+    <section class="event-section-wrap" id="event" aria-labelledby="event-heading">
+      <h2 class="also-heading" id="event-heading">re:Invent 2026: the full recap</h2>
+          <section class="event-block event-block--recap" aria-label="AWS re:Invent 2026"><style>
+.event-block { border-top: 1px solid var(--mcf-line, rgba(0,0,0,.08)); padding: 20px 0 8px; }
+.event-intro { font-size: 16px; line-height: 1.55; color: var(--mcf-soft, #4a4845); margin: 0 0 8px; }
+.event-glance { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 6px; padding: 0; list-style: none; }
+.event-glance li { flex: 1 1 120px; padding: 12px 14px; border-radius: 14px; background: var(--mcf-panel, #f5f5f5); }
+.event-glance b { display: block; font-size: 26px; font-weight: 500; letter-spacing: -0.03em; color: var(--mcf-ink, #1a1917); line-height: 1.1; }
+.event-glance span { font-size: 13.5px; color: var(--mcf-muted, #6b6b6b); }
+h4.event-section { font-size: 22px; font-weight: 500; letter-spacing: -0.02em; color: var(--mcf-ink, #1a1917); margin: 28px 0 10px; }
+.event-tops { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; }
+.event-top { border: 1px solid var(--mcf-line, rgba(0,0,0,.08)); border-radius: 16px; padding: 16px 16px 14px; font-size: 15.5px; line-height: 1.5; color: var(--mcf-soft, #4a4845); }
+.event-top .event-num { font-size: 13px; color: var(--mcf-muted, #6b6b6b); display: block; margin-bottom: 6px; }
+.event-top .event-name { font-size: 18px; font-weight: 500; letter-spacing: -0.015em; }
+/* every "Why it matters" looks like the story cards' (Shashank, November 19, 2026): grey panel, label on its own line */
+.event-top .event-why, .event-take { display: block; margin: 12px 0 0; padding: 14px 16px; background: var(--mcf-panel, #f5f5f5); border: 0; border-radius: 14px; font-size: 15.5px; line-height: 1.5; color: var(--mcf-ink, #1a1917); }
+.event-top .event-why .take-label, .event-take .take-label { display: block !important; font-size: 14px; font-weight: 600; letter-spacing: 0; text-transform: none; color: var(--mcf-ink, #1a1917); margin-bottom: 4px; }
+.event-group { margin: 22px 0 0; }
+.event-block--recap .event-group { margin: 26px 0 0; }
+h5.event-group-head { font-size: 18px; font-weight: 500; letter-spacing: -0.015em; color: var(--mcf-ink, #1a1917); margin: 0 0 4px; }
+.event-list { list-style: none; margin: 0; padding: 0; }
+.event-item { font-size: 15.5px; line-height: 1.55; color: var(--mcf-soft, #4a4845); padding: 10px 0; border-top: 1px solid var(--mcf-line, rgba(0,0,0,.08)); }
+.event-item strong, .event-top strong { color: var(--mcf-ink, #1a1917); font-weight: 500; }
+.event-item a, .event-top a { color: var(--mcf-ink, #1a1917); text-decoration: underline; text-decoration-color: var(--mcf-line-mid, rgba(0,0,0,.14)); text-underline-offset: 3px; }
+.event-what { display: block; margin-top: 2px; }
+.event-section-wrap { margin: 8px 0 40px; scroll-margin-top: 16px; }
+.event-section-wrap { padding-top: 12px; }
+/* same treatment as every other section (Shashank, November 19, 2026): heading, hairline, then content */
+.event-section-wrap .event-block { border-top: 1px solid var(--mcf-line, rgba(0,0,0,.08)); padding-top: 14px; }
+.event-section-wrap h4.event-section { font-size: 19px; font-weight: 400; letter-spacing: -0.015em; margin: 32px 0 0; padding-bottom: 10px; border-bottom: 1px solid var(--mcf-line, rgba(0,0,0,.08)); }
+.event-section-wrap .event-tops { margin-top: 12px; }
+.story-more { margin: 14px 0 0; font-size: 16px; font-weight: 500; }
+.story-more-link { color: var(--mcf-ink, #1a1917) !important; text-decoration: underline; text-underline-offset: 3px; }
+.story-more-link::after { content: " \2193"; }
+.event-fig { margin: 0 0 10px; }
+.event-img { display: block; width: 100%; max-height: 260px; object-fit: cover; border-radius: 10px; }
+.event-credit { font-size: 12px; color: var(--mcf-ghost, #999); padding-top: 4px; }
+.event-credit a { color: inherit !important; }
+.event-video { display: inline-block; margin-top: 6px; font-size: 14.5px; font-weight: 500; }
+.event-video::before { content: "\25B6\FE0E  "; font-size: 11px; }
+.event-summary { font-size: 17px; line-height: 1.55; color: var(--mcf-ink, #1a1917); margin: 4px 0 6px; }
+.event-detail { display: block; margin-top: 3px; font-size: 14.5px; color: var(--mcf-ink, #1a1917); }
+.event-detail::before { content: "Key detail: "; color: var(--mcf-muted, #6b6b6b); }
+.event-all { width: 100%; border-collapse: collapse; margin: 6px 0 0; font-size: 14.5px; }
+.event-all td { padding: 7px 0; border-top: 1px solid var(--mcf-line, rgba(0,0,0,.08)); vertical-align: top; color: var(--mcf-soft, #4a4845); }
+.event-all td:last-child { text-align: right; white-space: nowrap; padding-left: 10px; }
+.event-all a { color: var(--mcf-ink, #1a1917); text-decoration: underline; text-decoration-color: var(--mcf-line-mid, rgba(0,0,0,.2)); text-underline-offset: 3px; }
+.event-all .pill { margin-left: 0; }
+.pill { display: inline-block; vertical-align: 2px; margin-left: 6px; padding: 1px 8px; border-radius: 999px; font-size: 12px; font-weight: 500; line-height: 1.6; white-space: nowrap; }
+.pill-ga { background: #e3f4e8; color: #1d6b38; }
+.pill-preview { background: #fdf0d9; color: #8a5a00; }
+.pill-soon { background: rgba(0,0,0,.06); color: rgba(0,0,0,.6); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .pill-ga { background: #12331f; color: #8fdca9; }
+  :root:not([data-theme="light"]) .pill-preview { background: #3a2a08; color: #f2c46d; }
+  :root:not([data-theme="light"]) .pill-soon { background: rgba(255,255,255,.1); color: rgba(255,255,255,.7); } }
+:root[data-theme="dark"] .pill-ga { background: #12331f; color: #8fdca9; }
+:root[data-theme="dark"] .pill-preview { background: #3a2a08; color: #f2c46d; }
+:root[data-theme="dark"] .pill-soon { background: rgba(255,255,255,.1); color: rgba(255,255,255,.7); }
+</style>
+          <p class="event-intro">AWS's week in Las Vegas, November 30 to December 4: an open model, controls that give agents their own identity, rules and budgets, and an office suite built for agents.</p>
+
+          <ul class="event-glance"><li><b>46</b><span>announcements</span></li><li><b>16</b><span>available now</span></li><li><b>23</b><span>in preview</span></li><li><b>7</b><span>announced, coming later</span></li></ul>
+          <h4 class="event-section">The launches that matter most</h4>
+          <ul class="event-tops">
+            <li class="event-top"><figure class="event-fig"><img class="event-img" src="../../../../assets/event/2026-12-05/amazon-ergo.jpg" alt="Amazon Ergo release art" loading="lazy"><figcaption class="event-credit">Image: Amazon</figcaption></figure><span class="event-num">01</span><a href="https://www.aboutamazon.com/amazon-ergo"><strong class="event-name">Amazon Ergo</strong></a><span class="pill pill-ga">Generally available</span><span class="event-what">Amazon's first open-weights model, built for coding and long agent tasks, with 1.1 trillion parameters, 55 billion active, and a 1M-token context.</span><span class="event-detail">Free license that allows commercial use; on Bedrock at over 400 tokens per second.</span><span class="event-why"><span class="take-label">Why it matters</span>A team running agents all day can now price the work at the cost of its own hardware, which squeezes what paid models can charge per task.</span></li>
+            <li class="event-top"><span class="event-num">02</span><a href="https://aws.amazon.com/about-aws/whats-new/2026/12/aws-greenlight-preview"><strong class="event-name">AWS Greenlight</strong></a><span class="pill pill-preview">Preview</span><span class="event-what">Drafts the rules an agent must follow from a company's policies and the agent's own traces, checks them for gaps, then enforces them outside the agent.</span><span class="event-detail">Works as a plugin for Kiro, Claude Code and Codex; deploys rules to AgentCore Gateway and Strands Box.</span><span class="event-why"><span class="take-label">Why it matters</span>The approval step moves from a person clicking yes to a rule checked before every action, so agents can take on bigger jobs.</span></li>
+            <li class="event-top"><span class="event-num">03</span><a href="https://aws.amazon.com/about-aws/whats-new/2026/12/aws-iam-agent-workload-identity/"><strong class="event-name">AWS IAM for agents</strong></a><span class="pill pill-preview">Preview</span><span class="event-what">Each agent gets its own verifiable identity on top of existing IAM roles, so policies and audit logs show exactly which agent acted.</span><span class="event-detail">Short-lived credentials renew on their own; a credential broker fetches keys for outside services.</span><span class="event-why"><span class="take-label">Why it matters</span>Agents stop borrowing a person's or an app's keys. Products that act for users will be expected to show up as named agents in the logs.</span></li>
+            <li class="event-top"><span class="event-num">04</span><a href="https://aws.amazon.com/about-aws/whats-new/2026/12/aws-context-is-now-generally-available/"><strong class="event-name">AWS Context</strong></a><span class="pill pill-ga">Generally available</span><span class="event-what">Builds a map of a company's business terms and rules from its data, which any agent can query through MCP tools.</span><span class="event-detail">Creating and storing the maps is free across AWS database and analytics services.</span><span class="event-why"><span class="take-label">Why it matters</span>Agents answer from the company's agreed definitions instead of guessing, and AWS gives that layer away to keep the data where it is.</span></li>
+            <li class="event-top"><span class="event-num">05</span><a href="https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-bedrock-gateway-smart-routing-gated-preview/"><strong class="event-name">Amazon Bedrock Gateway and smart routing</strong></a><span class="pill pill-preview">Gated preview</span><span class="event-what">Sets model access and dollar limits per user, and sends each request to the model that fits it.</span><span class="event-detail">AWS's early results: 40 to 50% lower inference cost than always using the top model.</span><span class="event-why"><span class="take-label">Why it matters</span>Picking a model per request moves from the app team to the cloud. Products that hardwire one model will look expensive next to ones that route.</span></li>
+            <li class="event-top"><span class="event-num">06</span><a href="https://aws.amazon.com/about-aws/whats-new/2026/11/agentcore-payments-agentic-e-commerce/"><strong class="event-name">Amazon Bedrock AgentCore payments</strong></a><span class="pill pill-ga">Available</span><span class="event-what">Adds checkout to shopping agents through Stripe, PayPal and Amazon Pay, with the buyer approving the exact items and total.</span><span class="event-detail">Five Regions at launch.</span><span class="event-why"><span class="take-label">Why it matters</span>Paying becomes a standard agent step with a human sign-off built in, so commerce agents no longer need their own payment plumbing.</span></li>
+          </ul>
+          <h4 class="event-section">Everything else, by what it changes</h4>
+          <div class="event-group">
+            <h5 class="event-group-head">Agents get their own controls</h5>
+            <ul class="event-list">
+              <li class="event-item"><a href="https://aws.amazon.com/about-aws/whats-new/2026/12/agentcore-agent-fleet-cost-visibility/"><strong>AgentCore agent cost</strong></a><span class="pill pill-preview">Preview</span><span class="event-what">Shows each agent's estimated cost by session and step, split by model, compute, memory and tools, with a fleet cost view in Agent Registry.</span></li>
+              <li class="event-item"><a href="https://aws.amazon.com/about-aws/whats-new/2026/11/agentcore-connections-preview/"><strong>External tools for AgentCore</strong></a><span class="pill pill-preview">Preview</span><span class="event-what">Lets an admin approve an external tool once from a catalog or MCP endpoint, then attach it to agents without handling credentials.</span></li>
+              <li class="event-item"><a href="https://aws.amazon.com/about-aws/whats-new/2026/12/agentcore-policy-3-p-guardrails/"><strong>Guardrails and sandboxes for agent actions</strong></a><span class="pill pill-ga">Generally available (guardrails)</span><span class="event-what">Checks agent actions with security tools a company already uses before they run; Strands Box runs each agent session in its own sandbox.</span></li>
+              <li class="event-item"><a href="https://aws.amazon.com/about-aws/whats-new/2026/12/aws-agent-registry-fleet-view-governance/"><strong>Agent Registry fleet view</strong></a><span class="pill pill-preview">Available (some parts in preview)</span><span class="event-what">Shows every agent across your AWS organization in one view, with risk signals, one-click quarantine and discovery policies.</span></li>
+              <li class="event-item"><a href="https://aws.amazon.com/about-aws/whats-new/2026/12/eks-supports-iam-for-agents-preview/"><strong>Agent identity on EKS and local credentials</strong></a><span class="pill pill-preview">Preview</span><span class="event-what">Gives each agent or pod its own identity with short-lived credentials; the open source Credential Daemon keeps secrets off a developer's disk.</span><span class="event-detail">No extra charge.</span></li>
+              <li class="event-item"><a href="https://aws.amazon.com/about-aws/whats-new/2026/12/claude-managed-agents-amazon-bedrock-preview/"><strong>Managed Claude and OpenAI agents on Bedrock</strong></a><span class="pill pill-preview">Preview</span><span class="event-what">Runs long-running Claude or OpenAI agents inside a customer's AWS account, with data kept in AWS and access set by IAM.</span></li>
+              <li class="event-item"><a href="https://aws.amazon.com/about-aws/whats-new/2026/12/ai-cost-governance/"><strong>AI Cost Governance</strong></a><span class="pill pill-ga">Available</span><span class="event-what">Shows AI spend across Bedrock, Quick and Kiro, with budgets and alerts by account, user and group.</span><span class="event-detail">Free; blocking new spend is Bedrock account-level only at launch.</span></li>
+              <li class="event-item"><a href="https://aws.amazon.com/about-aws/whats-new/2026/11/amazon-cloudwatch-observations-preview/"><strong>CloudWatch for agents</strong></a><span class="pill pill-preview">Preview</span><span class="event-what">Learns normal behavior for services and agents and ranks anomalies; Omni V2 adds tests that catch agent quality drops before release.</span><span class="event-detail">No added cost during preview.</span></li>
+            </ul>
+            <p class="event-take"><span class="take-label">Why it matters</span>AWS now sells the parts around an agent: its identity, spending, safety checks and monitoring. Builders who use them get governance their customers' security teams already know.</p>
+          </div>
+          <div class="event-group">
+            <h5 class="event-group-head">Agents join the workday</h5>
+            <ul class="event-list">
+              <li class="event-item"><a href="https://www.aboutamazon.com/news/aws/aws-quick-ai-for-work"><strong>Quick Docs, Sheets and Slides</strong></a><span class="pill pill-preview">Preview</span><span class="event-what">Documents, spreadsheets and slides in AWS Quick that people and agents edit together, with live data; Quick also comes to HP business PCs.</span></li>
+              <li class="event-item"><a href="https://aws.amazon.com/about-aws/whats-new/2026/11/aws-quick-proactive-capabilities/"><strong>Quick Assist</strong></a><span class="pill pill-preview">Preview</span><span class="event-what">Quick watches email, meetings, chat and documents for changes that affect your work and drafts the follow-up in your style.</span><span class="event-detail">Sends nothing without approval; access by admin request.</span></li>
+              <li class="event-item"><a href="https://aws.amazon.com/about-aws/whats-new/2026/11/aws-quick-for-industry-verticals-preview/"><strong>Quick for industries and legal</strong></a><span class="pill pill-preview">Preview</span><span class="event-what">Adds industry catalogs to Quick, including life sciences, telecom, oil and gas, utilities, financial services, automotive and legal.</span></li>
+              <li class="event-item"><a href="https://aws.amazon.com/about-aws/whats-new/2026/11/aws-quick-kiro-integration-shared-license/"><strong>Quick and Kiro, one license</strong></a><span class="pill pill-preview">Preview</span><span class="event-what">Plan in the Quick desktop app, then start and steer Kiro sessions from it, with Kiro credits pooled across both tools.</span><span class="event-detail">Each $20-per-month Kiro seat adds 500 pooled monthly credits.</span></li>
+              <li class="event-item"><a href="https://aws.amazon.com/about-aws/whats-new/2026/11/amazon-workspaces-agentic-preview/"><strong>Agents in WorkSpaces</strong></a><span class="pill pill-preview">Preview</span><span class="event-what">Each user's WorkSpace gets a role-configured AI agent that runs in a sandbox under admin policy, with model use billed through your Bedrock account.</span></li>
+              <li class="event-item"><figure class="event-fig"><img class="event-img" src="../../../../assets/event/2026-12-05/connect-customer-agents.jpg" alt="Amazon Connect Customer case screen with resolution steps" loading="lazy"><figcaption class="event-credit">Image: Amazon</figcaption></figure><a href="https://www.aboutamazon.com/news/aws/amazon-connect-new-agentic-ai-capabilities"><strong>Connect Customer agents</strong></a><span class="pill pill-soon">Announced</span><span class="event-what">Adds AI case help, a workspace that assembles what a service rep needs, scores for each self-service AI agent and plain-language questions over contact center data.</span></li>
+              <li class="event-item"><a href="https://aws.amazon.com/about-aws/whats-new/2026/11/aws-payments-manager/"><strong>Payments Manager in Teams</strong></a><span class="pill pill-ga">Available</span><span class="event-what">A Microsoft Teams app that matches your procurement portal records to AWS invoices and flags payment discrepancies for finance teams.</span><span class="event-detail">No additional cost.</span></li>
+            </ul>
+            <p class="event-take"><span class="take-label">Why it matters</span>AWS is building its own office suite and contact center around agents. Work apps that sell to AWS customers now compete with a bundle that comes with the cloud bill.</p>
+          </div>
+          <div class="event-group">
+            <h5 class="event-group-head">Company data agents can read</h5>
+            <ul class="event-list">
+              <li class="event-item"><a href="https://aws.amazon.com/about-aws/whats-new/2026/11/aws-glue-data-catalog-semantic-search/"><strong>Glue Data Catalog for agents</strong></a><span class="pill pill-ga">Available</span><span class="event-what">Adds business context and a search that ranks by meaning, and pulls in Snowflake and Databricks catalogs so agents can find their datasets too.</span></li>
+              <li class="event-item"><a href="https://aws.amazon.com/about-aws/whats-new/2026/11/sagemaker-ai-asset-cataloging/"><strong>SageMaker AI Catalog</strong></a><span class="pill pill-ga">Available</span><span class="event-what">Automatically catalogs SageMaker models, feature groups, evaluators and datasets in Glue Data Catalog, with lineage to source data.</span></li>
+              <li class="event-item"><a href="https://aws.amazon.com/about-aws/whats-new/2026/11/amazon-s3-files-mount-agents-outside-vpc/"><strong>S3 for agents</strong></a><span class="pill pill-ga">Available</span><span class="event-what">Agents on AgentCore or Lambda can mount S3 file systems without network setup; S3 Metadata drops its fee for live inventory of huge buckets.</span><span class="event-detail">No additional charge for mounting.</span></li>
+              <li class="event-item"><a href="https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-athena-now-powered-by-duckdb"><strong>DuckDB in Athena and Redshift</strong></a><span class="pill pill-preview">Preview</span><span class="event-what">Athena queries run on DuckDB, and a Redshift extension runs Redshift SQL from a local DuckDB session.</span><span class="event-detail">Athena: up to 2x faster and up to 50% cheaper than version 3 on large data.</span></li>
+              <li class="event-item"><a href="https://aws.amazon.com/about-aws/whats-new/2026/12/aurora-postgresql-branching-preview/"><strong>Aurora branching</strong></a><span class="pill pill-preview">Preview</span><span class="event-what">Gives each developer, agent or pull request an isolated branch of the production database to test migrations without touching production.</span></li>
+              <li class="event-item"><a href="https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-aurora-data-groups/"><strong>Aurora groups and S3 Tables</strong></a><span class="pill pill-preview">Preview</span><span class="event-what">Per-tenant keys and restores inside one Aurora cluster, groups of MySQL clusters run as one, and continuous copies into S3 Tables.</span></li>
+              <li class="event-item"><a href="https://www.aboutamazon.com/news/aws/aws-re-invent-2026-ai-news-updates"><strong>Storage, database and analytics updates</strong></a><span class="pill pill-soon">Announced</span><span class="event-what">A batch of storage and data updates: EBS Adaptive and Multi-AZ Volumes, S3 Intelligent-Tiering as default, S3 Tables PutRows, Glue 6.1 and Redshift Serverless express.</span></li>
+            </ul>
+            <p class="event-take"><span class="take-label">Why it matters</span>Most of the week's data launches make existing stores searchable and safe for agents. The data stays in AWS, and the agent comes to it.</p>
+          </div>
+          <div class="event-group">
+            <h5 class="event-group-head">Security for agents and by agents</h5>
+            <ul class="event-list">
+              <li class="event-item"><a href="https://aws.amazon.com/about-aws/whats-new/2026/12/aws-continuum-for-agents-gated-preview/"><strong>Continuum for agents and threats</strong></a><span class="pill pill-preview">Gated preview</span><span class="event-what">Finds AI agents on AWS, Azure and Google Cloud, including unregistered ones, flags excess access, and responds to threats within set limits.</span><span class="event-detail">Gated preview in four Regions.</span></li>
+              <li class="event-item"><a href="https://aws.amazon.com/about-aws/whats-new/2026/12/continuum-continuous-pentest-ga/"><strong>Continuum pen testing and supply chain</strong></a><span class="pill pill-ga">Generally available (pen testing)</span><span class="event-what">Continuous penetration testing in CI/CD; supply chain checks block malicious packages and MCP servers before install, in preview.</span></li>
+              <li class="event-item"><a href="https://aws.amazon.com/about-aws/whats-new/2026/12/aws-assurance-ga/"><strong>AWS Assurance</strong></a><span class="pill pill-ga">Generally available</span><span class="event-what">Collects audit evidence continuously and maps it to compliance frameworks, with an MCP server for your agents.</span><span class="event-detail">15+ frameworks, 4,000+ controls; 60-day free trial.</span></li>
+              <li class="event-item"><figure class="event-fig"><img class="event-img" src="../../../../assets/event/2026-12-05/project-c2.jpg" alt="Illustration for Project C2" loading="lazy"><figcaption class="event-credit">Image: Amazon</figcaption></figure><a href="https://www.aboutamazon.com/news/aws/aws-project-c2-finds-bugs-ai-models-miss"><strong>Project C2</strong></a><span class="pill pill-preview">Limited availability to select customers</span><span class="event-what">Pairs agentic AI with automated reasoning to find hard-to-spot concurrency bugs in your code and gives a test that reproduces each one.</span></li>
+              <li class="event-item"><figure class="event-fig"><img class="event-img" src="../../../../assets/event/2026-12-05/madpot-research-on-ai-attacks.jpg" alt="Chart: exploit attempts on AI systems grew about 800% from Q1 to Q3 2026" loading="lazy"><figcaption class="event-credit">Image: Amazon</figcaption></figure><a href="https://www.aboutamazon.com/news/aws/aws-madpot-ai-threat-intelligence"><strong>MadPot research on AI attacks</strong></a><span class="pill pill-soon">Published research</span><span class="event-what">Shows attacks on exposed AI systems such as inference servers, model gateways and MCP servers growing fast, so builders should harden them.</span></li>
+            </ul>
+            <p class="event-take"><span class="take-label">Why it matters</span>AWS folds its security agents into one product, Continuum, that both watches agents and acts as one. Security buyers will expect agent discovery and supply chain checks as standard.</p>
+          </div>
+          <div class="event-group">
+            <h5 class="event-group-head">Running and building on AWS with agents</h5>
+            <ul class="event-list">
+              <li class="event-item"><a href="https://aws.amazon.com/about-aws/whats-new/2026/12/ops-agent-code-change-analysis/"><strong>Ops Agent change risk</strong></a><span class="pill pill-ga">Generally available</span><span class="event-what">Reviews code changes for production risks before deploy, using dependencies and topology learned from your repositories and environments.</span></li>
+              <li class="event-item"><a href="https://aws.amazon.com/about-aws/whats-new/2026/12/aws-ops-agent-adds-domain-expertise/"><strong>Ops Agent skills</strong></a><span class="pill pill-preview">Preview</span><span class="event-what">Networking and FinOps skills, Well-Architected fixes, team-to-team incident coordination and mitigation plans that run only approved steps.</span></li>
+              <li class="event-item"><a href="https://aws.amazon.com/about-aws/whats-new/2026/11/aws-transform-mainframe-build-agent/"><strong>Transform mainframe build agent</strong></a><span class="pill pill-preview">Preview</span><span class="event-what">Builds a modernized mainframe application from approved requirements, from Kiro, Claude Code, Codex or other MCP agents.</span><span class="event-detail">No additional charge.</span></li>
+              <li class="event-item"><a href="https://aws.amazon.com/about-aws/whats-new/2026/11/reintroducing-aws-amplify-for-web-apps/"><strong>AWS Amplify, rebuilt</strong></a><span class="pill pill-ga">Available</span><span class="event-what">Gives hosting, a PostgreSQL database, auth and a Data API in one service so coding agents can ship a web app to a live URL.</span><span class="event-detail">Live in under a minute; free Basic plan; 9 Regions.</span></li>
+              <li class="event-item"><a href="https://aws.amazon.com/about-aws/whats-new/2026/12/ec2-m6-m5-pro-mac-preview/"><strong>Mac instances on M6 and M5 Pro</strong></a><span class="pill pill-preview">Preview</span><span class="event-what">Mac instances on Apple M6 and M5 Pro chips for iOS and macOS builds, testing, CI/CD and AI coding agents.</span><span class="event-detail">Up to 34% faster app builds on M6 than M4 Mac; preview in US East (Ohio).</span></li>
+              <li class="event-item"><a href="https://aws.amazon.com/about-aws/whats-new/2026/11/multicloud-placement-advisor/"><strong>Multicloud Placement Advisor</strong></a><span class="pill pill-ga">Available</span><span class="event-what">An open-source tool that scores where each workload should run across clouds, with a Bedrock model helping answer the assessment questions.</span><span class="event-detail">Apache 2.0 license, on GitHub.</span></li>
+            </ul>
+            <p class="event-take"><span class="take-label">Why it matters</span>Operations work, from incident response to cost reviews, now comes as agent skills. Teams that build on AWS get an on-call helper with the same rights the console has.</p>
+          </div>
+          <div class="event-group">
+            <h5 class="event-group-head">Chips, models and deals</h5>
+            <ul class="event-list">
+              <li class="event-item"><figure class="event-fig"><img class="event-img" src="../../../../assets/event/2026-12-05/trainium3sr-and-trainium4.jpg" alt="Trainium chip package" loading="lazy"><figcaption class="event-credit">Image: Amazon</figcaption></figure><a href="https://www.aboutamazon.com/news/aws/aws-trainium3sr-ai-inference-chip"><strong>Trainium3SR and Trainium4</strong></a><span class="pill pill-preview">Limited preview</span><span class="event-what">Trainium3 paired with a chip that speeds token generation; Trainium4, due in the second half of 2027, keeps 4-bit math near full precision.</span></li>
+              <li class="event-item"><a href="https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-ec2-p7-verarubin-rubin-available/"><strong>P7 Vera Rubin instances</strong></a><span class="pill pill-ga">Generally available</span><span class="event-what">Gives AI training and inference the highest GPU performance in EC2, on NVIDIA Vera Rubin NVL72 and Rubin GPUs.</span></li>
+              <li class="event-item"><a href="https://www.amazon.science/blog/introducing-chronos-3-steering-forecasts-with-natural-language"><strong>Chronos-3</strong></a><span class="pill pill-soon">Announced</span><span class="event-what">Amazon's open-weight forecasting model takes plain-language notes, such as an upcoming holiday, alongside the numbers.</span></li>
+              <li class="event-item"><a href="https://aws.amazon.com/about-aws/whats-new/2026/12/ai-factories-frontiermodels-on-premises/"><strong>AI Factories with frontier models</strong></a><span class="pill pill-ga">Available</span><span class="event-what">Runs Claude and OpenAI models through Amazon Bedrock inside your own data center, for workloads with strict security or data sovereignty rules.</span></li>
+              <li class="event-item"><figure class="event-fig"><img class="event-img" src="../../../../assets/event/2026-12-05/amazon-discovery-labs.jpg" alt="Robot arm in an automated materials lab" loading="lazy"><figcaption class="event-credit">Image: Amazon</figcaption></figure><a href="https://www.aboutamazon.com/news/aws/amazon-discovery-labs-ai-robotics-materials-research"><strong>Amazon Discovery Labs</strong></a><span class="pill pill-soon">Announced</span><span class="event-what">A program using Lila Sciences' AI and robotic labs on AWS to find new materials for cooling, fuels and packaging, with a path for AWS customers later.</span></li>
+              <li class="event-item"><figure class="event-fig"><img class="event-img" src="../../../../assets/event/2026-12-05/marketplace-for-agents.jpg" alt="AWS Marketplace agent mode steps from discover to deploy" loading="lazy"><figcaption class="event-credit">Image: Amazon</figcaption></figure><a href="https://aws.amazon.com/blogs/awsmarketplace/aws-marketplace-helps-humans-and-agents-buy-deploy-and-transact/"><strong>Marketplace for agents</strong></a><span class="pill pill-soon">Announced</span><span class="event-what">AI agents can buy some Marketplace products over the x402 payment protocol through AgentCore payments, billed to the AWS account.</span></li>
+              <li class="event-item"><a href="https://www.crowdstrike.com/en-us/press-releases/crowdstrike-expands-aws-relationship-to-secure-ai/"><strong>Partner deals</strong></a><span class="pill pill-soon">Announced</span><span class="event-what">CrowdStrike, ClickHouse, Cyera, Deloitte, PwC, SailPoint, Cisco, Salesforce and Morningstar announced AWS deals or agent integrations.</span></li>
+            </ul>
+            <p class="event-take"><span class="take-label">Why it matters</span>AWS keeps pairing its own chips with other labs' models on customer sites. The deals show security and consulting firms lining up to sell agents through AWS's marketplace.</p>
+          </div>
+          <h4 class="event-section">All 46 announcements</h4>
+          <table class="event-all"><tbody>
+              <tr><td><a href="https://www.aboutamazon.com/amazon-ergo">Amazon Ergo</a></td><td><span class="pill pill-ga">Generally available</span></td></tr>
+              <tr><td><a href="https://aws.amazon.com/about-aws/whats-new/2026/12/aws-greenlight-preview">AWS Greenlight</a></td><td><span class="pill pill-preview">Preview</span></td></tr>
+              <tr><td><a href="https://aws.amazon.com/about-aws/whats-new/2026/12/aws-iam-agent-workload-identity/">AWS IAM for agents</a></td><td><span class="pill pill-preview">Preview</span></td></tr>
+              <tr><td><a href="https://aws.amazon.com/about-aws/whats-new/2026/12/aws-context-is-now-generally-available/">AWS Context</a></td><td><span class="pill pill-ga">Generally available</span></td></tr>
+              <tr><td><a href="https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-bedrock-gateway-smart-routing-gated-preview/">Amazon Bedrock Gateway and smart routing</a></td><td><span class="pill pill-preview">Gated preview</span></td></tr>
+              <tr><td><a href="https://aws.amazon.com/about-aws/whats-new/2026/11/agentcore-payments-agentic-e-commerce/">Amazon Bedrock AgentCore payments</a></td><td><span class="pill pill-ga">Available</span></td></tr>
+              <tr><td><a href="https://aws.amazon.com/about-aws/whats-new/2026/12/agentcore-agent-fleet-cost-visibility/">AgentCore agent cost</a></td><td><span class="pill pill-preview">Preview</span></td></tr>
+              <tr><td><a href="https://aws.amazon.com/about-aws/whats-new/2026/11/agentcore-connections-preview/">External tools for AgentCore</a></td><td><span class="pill pill-preview">Preview</span></td></tr>
+              <tr><td><a href="https://aws.amazon.com/about-aws/whats-new/2026/12/agentcore-policy-3-p-guardrails/">Guardrails and sandboxes for agent actions</a></td><td><span class="pill pill-ga">Generally available (guardrails)</span></td></tr>
+              <tr><td><a href="https://aws.amazon.com/about-aws/whats-new/2026/12/aws-agent-registry-fleet-view-governance/">Agent Registry fleet view</a></td><td><span class="pill pill-preview">Available (some parts in preview)</span></td></tr>
+              <tr><td><a href="https://aws.amazon.com/about-aws/whats-new/2026/12/eks-supports-iam-for-agents-preview/">Agent identity on EKS and local credentials</a></td><td><span class="pill pill-preview">Preview</span></td></tr>
+              <tr><td><a href="https://aws.amazon.com/about-aws/whats-new/2026/12/claude-managed-agents-amazon-bedrock-preview/">Managed Claude and OpenAI agents on Bedrock</a></td><td><span class="pill pill-preview">Preview</span></td></tr>
+              <tr><td><a href="https://aws.amazon.com/about-aws/whats-new/2026/12/ai-cost-governance/">AI Cost Governance</a></td><td><span class="pill pill-ga">Available</span></td></tr>
+              <tr><td><a href="https://aws.amazon.com/about-aws/whats-new/2026/11/amazon-cloudwatch-observations-preview/">CloudWatch for agents</a></td><td><span class="pill pill-preview">Preview</span></td></tr>
+              <tr><td><a href="https://www.aboutamazon.com/news/aws/aws-quick-ai-for-work">Quick Docs, Sheets and Slides</a></td><td><span class="pill pill-preview">Preview</span></td></tr>
+              <tr><td><a href="https://aws.amazon.com/about-aws/whats-new/2026/11/aws-quick-proactive-capabilities/">Quick Assist</a></td><td><span class="pill pill-preview">Preview</span></td></tr>
+              <tr><td><a href="https://aws.amazon.com/about-aws/whats-new/2026/11/aws-quick-for-industry-verticals-preview/">Quick for industries and legal</a></td><td><span class="pill pill-preview">Preview</span></td></tr>
+              <tr><td><a href="https://aws.amazon.com/about-aws/whats-new/2026/11/aws-quick-kiro-integration-shared-license/">Quick and Kiro, one license</a></td><td><span class="pill pill-preview">Preview</span></td></tr>
+              <tr><td><a href="https://aws.amazon.com/about-aws/whats-new/2026/11/amazon-workspaces-agentic-preview/">Agents in WorkSpaces</a></td><td><span class="pill pill-preview">Preview</span></td></tr>
+              <tr><td><a href="https://www.aboutamazon.com/news/aws/amazon-connect-new-agentic-ai-capabilities">Connect Customer agents</a></td><td><span class="pill pill-soon">Announced</span></td></tr>
+              <tr><td><a href="https://aws.amazon.com/about-aws/whats-new/2026/11/aws-payments-manager/">Payments Manager in Teams</a></td><td><span class="pill pill-ga">Available</span></td></tr>
+              <tr><td><a href="https://aws.amazon.com/about-aws/whats-new/2026/11/aws-glue-data-catalog-semantic-search/">Glue Data Catalog for agents</a></td><td><span class="pill pill-ga">Available</span></td></tr>
+              <tr><td><a href="https://aws.amazon.com/about-aws/whats-new/2026/11/sagemaker-ai-asset-cataloging/">SageMaker AI Catalog</a></td><td><span class="pill pill-ga">Available</span></td></tr>
+              <tr><td><a href="https://aws.amazon.com/about-aws/whats-new/2026/11/amazon-s3-files-mount-agents-outside-vpc/">S3 for agents</a></td><td><span class="pill pill-ga">Available</span></td></tr>
+              <tr><td><a href="https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-athena-now-powered-by-duckdb">DuckDB in Athena and Redshift</a></td><td><span class="pill pill-preview">Preview</span></td></tr>
+              <tr><td><a href="https://aws.amazon.com/about-aws/whats-new/2026/12/aurora-postgresql-branching-preview/">Aurora branching</a></td><td><span class="pill pill-preview">Preview</span></td></tr>
+              <tr><td><a href="https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-aurora-data-groups/">Aurora groups and S3 Tables</a></td><td><span class="pill pill-preview">Preview</span></td></tr>
+              <tr><td><a href="https://www.aboutamazon.com/news/aws/aws-re-invent-2026-ai-news-updates">Storage, database and analytics updates</a></td><td><span class="pill pill-soon">Announced</span></td></tr>
+              <tr><td><a href="https://aws.amazon.com/about-aws/whats-new/2026/12/aws-continuum-for-agents-gated-preview/">Continuum for agents and threats</a></td><td><span class="pill pill-preview">Gated preview</span></td></tr>
+              <tr><td><a href="https://aws.amazon.com/about-aws/whats-new/2026/12/continuum-continuous-pentest-ga/">Continuum pen testing and supply chain</a></td><td><span class="pill pill-ga">Generally available (pen testing)</span></td></tr>
+              <tr><td><a href="https://aws.amazon.com/about-aws/whats-new/2026/12/aws-assurance-ga/">AWS Assurance</a></td><td><span class="pill pill-ga">Generally available</span></td></tr>
+              <tr><td><a href="https://www.aboutamazon.com/news/aws/aws-project-c2-finds-bugs-ai-models-miss">Project C2</a></td><td><span class="pill pill-preview">Limited availability to select customers</span></td></tr>
+              <tr><td><a href="https://www.aboutamazon.com/news/aws/aws-madpot-ai-threat-intelligence">MadPot research on AI attacks</a></td><td><span class="pill pill-soon">Published research</span></td></tr>
+              <tr><td><a href="https://aws.amazon.com/about-aws/whats-new/2026/12/ops-agent-code-change-analysis/">Ops Agent change risk</a></td><td><span class="pill pill-ga">Generally available</span></td></tr>
+              <tr><td><a href="https://aws.amazon.com/about-aws/whats-new/2026/12/aws-ops-agent-adds-domain-expertise/">Ops Agent skills</a></td><td><span class="pill pill-preview">Preview</span></td></tr>
+              <tr><td><a href="https://aws.amazon.com/about-aws/whats-new/2026/11/aws-transform-mainframe-build-agent/">Transform mainframe build agent</a></td><td><span class="pill pill-preview">Preview</span></td></tr>
+              <tr><td><a href="https://aws.amazon.com/about-aws/whats-new/2026/11/reintroducing-aws-amplify-for-web-apps/">AWS Amplify, rebuilt</a></td><td><span class="pill pill-ga">Available</span></td></tr>
+              <tr><td><a href="https://aws.amazon.com/about-aws/whats-new/2026/12/ec2-m6-m5-pro-mac-preview/">Mac instances on M6 and M5 Pro</a></td><td><span class="pill pill-preview">Preview</span></td></tr>
+              <tr><td><a href="https://aws.amazon.com/about-aws/whats-new/2026/11/multicloud-placement-advisor/">Multicloud Placement Advisor</a></td><td><span class="pill pill-ga">Available</span></td></tr>
+              <tr><td><a href="https://www.aboutamazon.com/news/aws/aws-trainium3sr-ai-inference-chip">Trainium3SR and Trainium4</a></td><td><span class="pill pill-preview">Limited preview</span></td></tr>
+              <tr><td><a href="https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-ec2-p7-verarubin-rubin-available/">P7 Vera Rubin instances</a></td><td><span class="pill pill-ga">Generally available</span></td></tr>
+              <tr><td><a href="https://www.amazon.science/blog/introducing-chronos-3-steering-forecasts-with-natural-language">Chronos-3</a></td><td><span class="pill pill-soon">Announced</span></td></tr>
+              <tr><td><a href="https://aws.amazon.com/about-aws/whats-new/2026/12/ai-factories-frontiermodels-on-premises/">AI Factories with frontier models</a></td><td><span class="pill pill-ga">Available</span></td></tr>
+              <tr><td><a href="https://www.aboutamazon.com/news/aws/amazon-discovery-labs-ai-robotics-materials-research">Amazon Discovery Labs</a></td><td><span class="pill pill-soon">Announced</span></td></tr>
+              <tr><td><a href="https://aws.amazon.com/blogs/awsmarketplace/aws-marketplace-helps-humans-and-agents-buy-deploy-and-transact/">Marketplace for agents</a></td><td><span class="pill pill-soon">Announced</span></td></tr>
+              <tr><td><a href="https://www.crowdstrike.com/en-us/press-releases/crowdstrike-expands-aws-relationship-to-secure-ai/">Partner deals</a></td><td><span class="pill pill-soon">Announced</span></td></tr>
+          </tbody></table>
+          </section>
+    </section>
+
+    <section class="also-section">
+      <h2 class="also-heading">Also in the news</h2>
+      <ul class="also-list">
+        <li class="also-item"><a href="https://the-decoder.com/chinese-ai-developers-target-googles-gemini-4-for-distillation-after-anthropic-and-openai-lock-down-their-models/"><strong>Gemini distillation</strong></a>: Chinese developers reportedly try to copy Gemini 4 after Anthropic and OpenAI cut how much hidden reasoning their models give away; Google blocks suspicious accounts.</li>
+        <li class="also-item"><a href="https://technode.com/2026/12/04/deepseek-sets-safety-conditions-for-releasing-its-most-capable-model-weights/"><strong>DeepSeek weights policy</strong></a>: on December 4, DeepSeek said a model at or above the best closed ones in a risk area, such as cyberattacks, gets no open weights without a documented safety margin.</li>
+        <li class="also-item"><a href="https://www.anthropic.com/research/measuring-capabilities-pacing-frontier"><strong>Anthropic loss curve</strong></a>: on December 4, Anthropic published its pretraining loss beside OpenAI's and argued that capping loss alone pushes labs into more reinforcement learning.</li>
+        <li class="also-item"><a href="https://www.aisi.gov.uk/blog/gpt-6-astra-and-gpt-6-2-astra-solve-zero-energy-our-hardest-cyber-range-to-date"><strong>UK cyber range</strong></a>: GPT-6.2 Astra broke into the AI Security Institute's hardest test network in all 12 runs with safeguards off, fastest in 5 hours 18 minutes for about $50.</li>
+        <li class="also-item"><a href="https://huggingface.co/microsoft/Sico-GUI-4B"><strong>Sico-GUI</strong></a>: on December 4, Microsoft released MIT-licensed models from 0.8B to 9B that operate Android phones; trained on its own runs, the 4B model rose from 37.4% to 54.3%.</li>
+        <li class="also-item"><a href="https://techcommunity.microsoft.com/t5/microsoft-teams-blog/what-s-new-in-microsoft-teams-october-december-2026/ba-p/4572650"><strong>Teams quarterly update</strong></a>: on December 4, certified outside voice agents (AudioCodes, CentrePal, Heedify, NiCE) now answer Teams Phone lines; meeting recaps no longer need a saved transcript.</li>
+        <li class="also-item"><a href="https://blog.github.com/changelog/2026-12-04-github-copilot-in-visual-studio-code-november-2026-releases/"><strong>Copilot Browser Use</strong></a>: on December 4, in preview, VS Code agents can drive your own Chrome or Edge, signed-in sessions included; an Inbox mode sorts parallel agent sessions.</li>
+        <li class="also-item"><a href="https://github.blog/ai-and-ml/github-copilot/more-agents-fewer-blind-spots-inside-github-copilot-code-review/"><strong>Copilot code review</strong></a>: since November 30, GitHub runs several smaller reviewers on different models and merges what they find; Lite and Balanced are rebuilt and a Max tier is new.</li>
+        <li class="also-item"><a href="https://claude.com/changelog"><strong>Claude file checks</strong></a>: in beta for Enterprise, a company's own security server can deny some files members upload to claude.ai before Claude stores them.</li>
+        <li class="also-item"><a href="https://decagon.ai/blog/arcus-and-adherence-bench"><strong>Decagon Arcus</strong></a>: on December 3, Decagon introduced Arcus, its model for customer conversations, with a benchmark it calls adherence-bench.</li>
+        <li class="also-item"><a href="https://techcrunch.com/2026/12/05/youtube-says-its-cutting-off-fully-ai-tracks-from-subscription-payouts/"><strong>YouTube music payouts</strong></a>: announced December 4, fully AI-generated songs no longer share subscription revenue; a new tool lets artists find and request removal of AI copies of their voice.</li>
+        <li class="also-item"><a href="https://the-decoder.com/anthropic-refuses-to-give-the-uk-parliament-an-unredacted-metr-safety-report/"><strong>Anthropic and UK MPs</strong></a>: in a December 4 letter, Anthropic declined to give a committee the unredacted METR report on its models' faster progress, citing commercially sensitive details.</li>
+        <li class="also-item"><a href="https://www.akamai.com/newsroom/press-release/akamai-helps-safeguard-enterprise-ai-agents-with-new-agent-security-solution"><strong>Akamai Agent Security</strong></a>: announced December 1, finds a company's agents across AWS, Microsoft, Google and Salesforce, flags excess access and blocks attacks; on sale in Q1 2027.</li>
+        <li class="also-item"><a href="https://pandaily.com/douyin-open-platform-douyin-open-cli-agent-skill"><strong>Douyin agent tools</strong></a>: reported December 4, an official command-line tool and Agent Skill let agents work with an authorized Douyin account; every write needs the user's confirmation.</li>
+        <li class="also-item"><a href="https://cryptobriefing.com/google-deepmind-cohen-lenstra-conjecture-gemini-4/"><strong>DeepMind number theory proof</strong></a>: on December 2, DeepMind posted preprints claiming a proof of a 1984 Cohen-Lenstra case, written by agents on Gemini 4; its Lean check is not public yet.</li>
+        <li class="also-item"><a href="https://pandaily.com/modelbest-openbmb-minicpm5-15b-a2-5b-on-device"><strong>MiniCPM5-15B-A2.5B</strong></a>: released December 3 under Apache 2.0, an open model for on-device agents with 2.5B of 15B parameters active per token and a 524,288-token context.</li>
+      </ul>
+    </section>
+
+
+  </main>
+
+  <footer role="contentinfo">
+    <span class="foot-wordmark">AI Brief</span>
+    <span class="foot-meta" id="foot-views" data-date="2026-12-05" hidden></span>
+    <span class="foot-meta">Saturday edition · December 5, 2026</span>
+  </footer>
+<script>
+(function(){
+  var el = document.getElementById('foot-views');
+  if (!el) return;
+  var m = location.pathname.match(/\/issues\/(.+)\.html$/);
+  var key = (m ? m[1] : ('draft-' + (el.dataset.date || 'unknown'))).replace(/[^A-Za-z0-9_-]+/g, '-');
+  var live = location.hostname === 'ai.mediancanadian.ca' && !!m;
+  var mark = 'ai-brief-viewed:' + key, seen = false;
+  try { seen = !!sessionStorage.getItem(mark); } catch (e) {}
+  var action = (live && !seen) ? 'hit' : 'get';
+  fetch('https://abacus.jasoncameron.dev/' + action + '/sjvadrevu-ai-brief/' + key)
+    .then(function(r){ return r.ok ? r.json() : null; })
+    .then(function(d){
+      if (!d || typeof d.value !== 'number') return;
+      if (action === 'hit') { try { sessionStorage.setItem(mark, '1'); } catch (e) {} }
+      el.textContent = d.value.toLocaleString('en-US') + (d.value === 1 ? ' view' : ' views');
+      el.hidden = false;
+    }).catch(function(){});
+})();
+</script>
+
+  <nav class="issue-nav" aria-label="Browse issues" data-date="2026-12-05">
+    <a class="issue-nav-link" id="nav-prev" href="../../../../">← Previous</a>
+    <a class="issue-nav-link issue-nav-index" href="../../../../">All issues</a>
+    <a class="issue-nav-link" id="nav-next" href="../../../../">Next →</a>
+  </nav>
+
+</article>
+
+<script>
+(function(){
+  var date = document.querySelector('.issue-nav').dataset.date;
+  fetch('../../../../index.json').then(function(r){return r.json();}).then(function(data){
+    var issues = (data.issues || []).filter(function(x){return x.type!=='monthly';});
+    var i = issues.findIndex(function(x){return x.date===date;});
+    var prev = document.getElementById('nav-prev');
+    var next = document.getElementById('nav-next');
+    if(i < issues.length-1){ prev.href = '../../../../'+issues[i+1].url; prev.textContent = '← '+new Date(issues[i+1].date+'T12:00:00').toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'}); }
+    else { prev.style.visibility='hidden'; }
+    if(i > 0){ next.href = '../../../../'+issues[i-1].url; next.textContent = new Date(issues[i-1].date+'T12:00:00').toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'})+' →'; }
+    else { next.style.visibility='hidden'; }
+  }).catch(function(){ document.querySelector('.issue-nav').style.display='none'; });
+})();
+</script>
+
+<!-- family:footer -->
+<div class="mcf-foot mcf-issue">
+<!-- family:signup -->
+<form class="mcf-signup mcf-signup-issue" action="https://buttondown.com/api/emails/embed-subscribe/mediancanadian" method="post">
+  <p class="mcf-signup-title"><strong>Get the AI Brief by email.</strong></p>
+  <div class="mcf-signup-row"><label class="mcf-sr" for="mcf-email-issue">Email address</label><input id="mcf-email-issue" type="email" name="email" required autocomplete="email" placeholder="you@example.com"><button type="submit">Subscribe</button></div>
+  <input type="hidden" name="embed" value="1"><input type="hidden" name="metadata__source" value="ai-brief-issue">
+  <div class="mcf-signup-done" role="status"><p class="mcf-signup-done-title"><strong>Check your inbox.</strong> We sent you a link to confirm.</p><a href="#" class="mcf-signup-again">Use a different address</a></div>
+</form>
+<script>
+(function () {
+  var KEY = 'ai-brief-signup', LIMIT = 30 * 60 * 1000, forms = document.querySelectorAll('form.mcf-signup');
+  function sent(on) { forms.forEach(function (f) { f.classList.toggle('mcf-signup-sent', on); }); }
+  forms.forEach(function (f) {
+    f.addEventListener('submit', function () { try { localStorage.setItem(KEY, String(Date.now())); } catch (e) {} sent(true); });
+    var again = f.querySelector('.mcf-signup-again');
+    if (again) again.addEventListener('click', function (e) { e.preventDefault(); try { localStorage.removeItem(KEY); } catch (e2) {} sent(false); });
+  });
+  var at = 0;
+  try { at = Number(localStorage.getItem(KEY)) || 0; } catch (e) {}
+  if (at && Date.now() - at < LIMIT) sent(true);
+})();
+</script>
+<!-- /family:signup -->
+  <div class="mcf-foot-rule"></div>
+  <div class="mcf-foot-cols">
+    <div><p class="mcf-foot-h">AI Brief</p><a href="../../../../latest.html">Latest issue</a><a href="../../../../#archive">Archive</a><a href="../../../../trends.html">Trends</a></div>
+    <div><p class="mcf-foot-h">The Median Canadian</p><a href="https://mediancanadian.ca/">Canada in numbers</a></div>
+    <div><p class="mcf-foot-h">Contact</p><a href="mailto:info@mediancanadian.ca">info@mediancanadian.ca</a><a href="https://ai.mediancanadian.ca/privacy.html">Privacy</a></div>
+  </div>
+  <p class="mcf-foot-line">AI Brief: what moved in AI yesterday, and what it means for your product. From <a href="https://mediancanadian.ca/">The Median Canadian</a>, which explains Canada through numbers every week.</p>
+</div>
+<!-- /family:footer -->
+</body>
+</html>

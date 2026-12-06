@@ -2,6 +2,21 @@
   "issues": [
     {
       "type": "daily",
+      "date": "2026-12-05",
+      "url": "issues/daily/2026/12/2026-12-05.html",
+      "headline": "OpenAI and Anthropic models find flaws in encryption",
+      "tags": ["Ai2", "Akamai", "Alibaba", "Amazon", "Anthropic", "Apple", "ByteDance", "Decagon", "DeepSeek", "F5", "GitHub", "Google", "METR", "Microsoft", "MiniMax", "ModelBest", "OpenAI", "TSMC", "UK AI Security Institute", "Xiaomi", "YouTube", "Zenity", "xAI"],
+      "stories": [
+        {"label": "Labs find encryption flaws", "text": "OpenAI and Anthropic confirm their models found weaknesses in cryptography.", "image": {"src": "assets/art/2026-12-05-0.jpg", "thumb": "assets/art/2026-12-05-0.sm.jpg", "alt": "", "art": true}},
+        {"label": "Copilot builds your tools", "text": "Microsoft opens Copilot Code to Windows Insiders.", "image": {"src": "assets/covers/2026-12-05-1.jpg", "thumb": "assets/covers/2026-12-05-1.sm.jpg", "alt": "The Copilot app on Windows with the Code tab open, asking what to build", "credit": "Microsoft", "credit_url": "https://blogs.windows.com/windows-insider/2026/12/04/copilot-code-preview-now-available-to-windows-insiders-build-the-tool-youve-been-wishing-for/"}},
+        {"label": "A model claims a math first", "text": "OpenAI posts a claimed disproof of the smooth 4D Poincaré conjecture.", "image": {"src": "assets/art/2026-12-05-2.jpg", "thumb": "assets/art/2026-12-05-2.sm.jpg", "alt": "", "art": true}},
+        {"label": "Chrome sets a certificate deadline", "text": "Chrome will stop trusting P-256 certificate authority keys.", "image": {"src": "assets/art/2026-12-05-3.jpg", "thumb": "assets/art/2026-12-05-3.sm.jpg", "alt": "", "art": true}},
+        {"label": "F5 buys agent security", "text": "F5 agrees to buy Zenity, which secures companies' AI agents.", "image": {"src": "assets/art/2026-12-05-4.jpg", "thumb": "assets/art/2026-12-05-4.sm.jpg", "alt": "", "art": true}}
+      ],
+      "deck": "Also: Copilot builds small apps on Windows PCs, an OpenAI model claims a famous math disproof, Chrome dates the end of trust for common certificates, F5 buys an agent security firm, and the full re:Invent recap."
+    },
+    {
+      "type": "daily",
       "date": "2026-12-03",
       "url": "issues/daily/2026/12/2026-12-03.html",
       "headline": "Teams agents can now answer with live, clickable apps",
