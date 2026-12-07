@@ -162,7 +162,7 @@ mark.hl { background: none !important; color: var(--mcf-ink) !important; font-we
 .trending-section, .also-section { border-top: 0 !important; padding-top: 12px !important; margin-bottom: 40px !important; }
 .trend-items { border-top: 0 !important; gap: 0 32px; }
 .trend-item { border: 0 !important; border-top: 1px solid var(--mcf-line) !important; padding: 14px 0 !important; }
-.trend-rank { font-size: 13px !important; color: var(--mcf-ghost) !important; }
+.trend-rank { font-size: 16px !important; font-weight: 600 !important; color: var(--mcf-ink) !important; }  /* rank shown plainly (Shashank, December 7, 2026: "Rankings please") */
 .trend-thumb { width: 40px !important; height: 40px !important; border-radius: 10px !important; border: 1px solid var(--mcf-line) !important; background: #ffffff !important; object-fit: contain !important; padding: 3px !important; }
 /* Launch logos are often transparent, drawn for a white page; the white tile keeps a dark logo readable in dark mode (Shashank, December 3, 2026). */
 .trend-name, .trend-name a { font-size: 16px !important; font-weight: 500 !important; text-decoration: none !important; color: var(--mcf-ink) !important; }

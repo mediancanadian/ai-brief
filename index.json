@@ -2,6 +2,20 @@
   "issues": [
     {
       "type": "daily",
+      "date": "2026-12-06",
+      "url": "issues/daily/2026/12/2026-12-06.html",
+      "headline": "NSA weighs curbs on AI research into encryption flaws",
+      "tags": ["NSA", "OpenAI", "Anthropic", "Google", "Sierra", "Tencent", "Requesty", "Ai2", "Apple", "Tidal", "Anything", "MagicPath"],
+      "stories": [
+        {"label": "NSA weighs AI curbs", "text": "The NSA reportedly wants a say over AI code-breaking research.", "image": {"src": "assets/art/2026-12-06-0.jpg", "thumb": "assets/art/2026-12-06-0.sm.jpg", "alt": "", "art": true}},
+        {"label": "Voice agents switch languages", "text": "Sierra voice agents now follow callers into another language.", "image": {"src": "assets/covers/2026-12-06-1.jpg", "thumb": "assets/covers/2026-12-06-1.sm.jpg", "alt": "Diagram: two speech models hear the caller, a judge picks the result, and the agent switches to English", "credit": "Sierra", "credit_url": "https://sierra.ai/blog/natural-multilingual-conversations"}},
+        {"label": "An open model admits gaps", "text": "Tencent opens Hy4's math reasoning and its proof agent.", "image": {"src": "assets/art/2026-12-06-2.jpg", "thumb": "assets/art/2026-12-06-2.sm.jpg", "alt": "", "art": true}},
+        {"label": "Tokens cheaper, GPUs not", "text": "Requesty measures an 81% fall in what companies pay per token.", "image": {"src": "assets/covers/2026-12-06-3.jpg", "thumb": "assets/covers/2026-12-06-3.sm.jpg", "alt": "Chart: billed price per million tokens fell from 1.89 to 0.35 dollars, broken down by cause", "credit": "Requesty", "credit_url": "https://www.requesty.ai/blog/falling-price-of-tokens-2026"}}
+      ],
+      "deck": "Also: Sierra's voice agents switch languages mid-call, Tencent's open model says when it is stuck, and tokens got far cheaper while GPUs did not."
+    },
+    {
+      "type": "daily",
       "date": "2026-12-05",
       "url": "issues/daily/2026/12/2026-12-05.html",
       "headline": "OpenAI and Anthropic models find flaws in encryption",
