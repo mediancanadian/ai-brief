@@ -2,6 +2,21 @@
   "issues": [
     {
       "type": "daily",
+      "date": "2026-12-07",
+      "url": "issues/daily/2026/12/2026-12-07.html",
+      "headline": "AI makers vow to let your agent skills move with you",
+      "tags": ["OpenAI", "Microsoft", "Nvidia", "Notion", "Cursor", "GitHub", "Cognition", "Meta", "Anthropic", "Cohere", "Slack", "Amazon", "Salesforce", "Google", "MiniMax", "AMD", "Instinct", "DoorDash", "Subquadratic", "California"],
+      "stories": [
+        {"label": "Portable agent context", "text": "OpenAI, Microsoft, Nvidia and Notion sign a pledge on shared agent context.", "image": {"src": "assets/covers/2026-12-07-0.jpg", "thumb": "assets/covers/2026-12-07-0.sm.jpg", "alt": "Interoperable Context title card with the OpenAI, Notion, Microsoft and Nvidia logos", "credit": "Interoperable Context", "credit_url": "https://interoperable-context.org/letter"}},
+        {"label": "Team agents in chat", "text": "Grok Build agents now take direction from a whole team in chat.", "image": {"src": "assets/art/2026-12-07-1.jpg", "thumb": "assets/art/2026-12-07-1.sm.jpg", "alt": "", "art": true}},
+        {"label": "Copilot Fusion ranks first", "text": "GitHub says Copilot Fusion tops an independent coding agent ranking.", "image": {"src": "assets/art/2026-12-07-2.jpg", "thumb": "assets/art/2026-12-07-2.sm.jpg", "alt": "", "art": true}},
+        {"label": "Agents attack your systems", "text": "Cognition launches Devin Red Teaming to attack a company's own systems.", "image": {"src": "assets/covers/2026-12-07-3.jpg", "thumb": "assets/covers/2026-12-07-3.sm.jpg", "alt": "Devin Red Teaming release art: a radar sweep", "credit": "Cognition", "credit_url": "https://devin.ai/blog/red-teaming"}},
+        {"label": "Muse reaches Europe", "text": "Meta opens its Muse personal agent to adults in the EU.", "image": {"src": "assets/art/2026-12-07-4.jpg", "thumb": "assets/art/2026-12-07-4.sm.jpg", "alt": "", "art": true}}
+      ],
+      "deck": "Also: Grok Build agents take steering from teammates in Slack and Teams, Copilot Fusion tops a coding agent ranking, Devin attacks your systems, and Muse reaches Europe."
+    },
+    {
+      "type": "daily",
       "date": "2026-12-06",
       "url": "issues/daily/2026/12/2026-12-06.html",
       "headline": "NSA weighs curbs on AI research into encryption flaws",
