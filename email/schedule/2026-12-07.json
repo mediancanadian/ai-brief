@@ -1,0 +1,11 @@
+{
+ "date": "2026-12-07",
+ "history": [
+  {
+   "at": "2026-12-08T07:21-05:00",
+   "change": "set to 9:00 am by the push"
+  }
+ ],
+ "send_at": "2026-12-08T09:00-05:00",
+ "status": "scheduled"
+}

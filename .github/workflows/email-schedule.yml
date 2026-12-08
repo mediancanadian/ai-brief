@@ -1,0 +1,66 @@
+# The scheduled subscriber email (Shashank, December 8, 2026). "push" sends the test to Shashank and sets the
+# subscriber send for 9:00 am Toronto time (email/schedule/DATE.json). Before then he can change the time or
+# cancel here: Actions, "Schedule the subscriber email", Run workflow. Every 15 minutes the check below sends
+# whatever is due. Written by the private pipeline (newsletter.py site); do not edit it in this repo.
+name: Schedule the subscriber email
+
+on:
+  schedule:
+    - cron: "*/15 * * * *"
+  workflow_dispatch:
+    inputs:
+      action:
+        description: "What to do"
+        type: choice
+        options: ["Change the send time", "Cancel the send", "Send now", "Show the schedule"]
+        default: "Change the send time"
+      time:
+        description: "New send time, Toronto time, 24-hour HH:MM (for example 11:30)"
+        required: false
+        default: "09:00"
+      day:
+        description: "Day to send, YYYY-MM-DD (leave empty: the next time that hour comes)"
+        required: false
+        default: ""
+      issue:
+        description: "Issue date, YYYY-MM-DD (leave as latest: the newest issue waiting)"
+        required: false
+        default: "latest"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: email
+  cancel-in-progress: false
+
+jobs:
+  schedule:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - name: Commit as the scheduler
+        run: |
+          git config user.name "ai-brief-scheduler"
+          git config user.email "ai-brief-scheduler@users.noreply.github.com"
+      - name: Send what is due
+        if: github.event_name == 'schedule'
+        env:
+          BUTTONDOWN_API_KEY: ${{ secrets.BUTTONDOWN_API_KEY }}
+        run: python3 tools/schedule_email.py due
+      - name: Change, cancel, send now or show
+        if: github.event_name == 'workflow_dispatch'
+        env:
+          BUTTONDOWN_API_KEY: ${{ secrets.BUTTONDOWN_API_KEY }}
+          ACTION: ${{ inputs.action }}
+          TIME: ${{ inputs.time }}
+          DAY: ${{ inputs.day }}
+          ISSUE: ${{ inputs.issue }}
+        run: |
+          case "$ACTION" in
+            "Change the send time") if [ -n "$DAY" ]; then python3 tools/schedule_email.py set "$ISSUE" "$TIME" "$DAY"; else python3 tools/schedule_email.py set "$ISSUE" "$TIME"; fi ;;
+            "Cancel the send") python3 tools/schedule_email.py cancel "$ISSUE" ;;
+            "Send now") python3 tools/schedule_email.py now "$ISSUE" ;;
+            *) python3 tools/schedule_email.py show ;;
+          esac
