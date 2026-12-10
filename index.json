@@ -2,6 +2,21 @@
   "issues": [
     {
       "type": "daily",
+      "date": "2026-12-09",
+      "url": "issues/daily/2026/12/2026-12-09.html",
+      "headline": "Google opens its Gemini work agent to every business",
+      "tags": ["Google", "Anthropic", "OpenAI", "Moonshot AI", "UK AI Security Institute", "Microsoft", "ServiceNow", "Meta", "GitHub", "Salesforce", "Slack", "Canva", "Ideogram", "Intuit", "OpenRouter", "Mazda"],
+      "stories": [
+        {"label": "An agent with a work account", "text": "Google starts rolling out the Gemini agent to companies of any size.", "image": {"src": "assets/covers/2026-12-09-0.jpg", "thumb": "assets/covers/2026-12-09-0.sm.jpg", "alt": "The Gemini star in the middle of a ring of Google Workspace app icons", "credit": "Google", "credit_url": "https://workspace.google.com/blog/product-announcements/introducing-the-gemini-agent-and-minis-in-google-workspace"}},
+        {"label": "Each agent gets its own sign-in", "text": "Anthropic backs an open standard that gives each agent its own credential.", "image": {"src": "assets/covers/2026-12-09-1.jpg", "thumb": "assets/covers/2026-12-09-1.sm.jpg", "alt": "Diagram of the Workload Authorization Grant: the platform issues a credential to the agent, the sign-in server returns a scoped token", "credit": "Anthropic", "credit_url": "https://claude.com/resources/articles/workload-authorization-grant"}},
+        {"label": "Email your ChatGPT agent", "text": "OpenAI gives each person's ChatGPT dot its own email address.", "image": {"src": "assets/covers/2026-12-09-2.jpg", "thumb": "assets/covers/2026-12-09-2.sm.jpg", "alt": "The word dots above four soft, colorful dot characters", "credit": "OpenAI", "credit_url": "https://openai.com/index/introducing-dots"}},
+        {"label": "Image edits, one object at a time", "text": "Google releases Nano Banana 3, its most precise image model.", "image": {"src": "assets/covers/2026-12-09-3.jpg", "thumb": "assets/covers/2026-12-09-3.sm.jpg", "alt": "Nano Banana 3 release art: a woman in a field beside separate image layers of patterned rugs", "credit": "Google", "credit_url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/"}},
+        {"label": "Open model, strong hacker", "text": "The UK finds a downloadable model hacks about as well as Claude Mythos 5.", "image": {"src": "assets/covers/2026-12-09-4.jpg", "thumb": "assets/covers/2026-12-09-4.sm.jpg", "alt": "Chart: Kimi K3.1 Pro and Claude Mythos 5 complete similar numbers of attack steps as they spend more tokens", "credit": "UK AI Security Institute", "credit_url": "https://www.aisi.gov.uk/blog/kimi-k3-1-pro-performs-comparably-to-claude-mythos-5-on-our-new-cyber-ranges"}}
+      ],
+      "deck": "Also: an open standard lets companies trace every agent, ChatGPT's agents get an email address, Google's new image model changes only what you pick, and a downloadable model matches Claude Mythos 5 at hacking."
+    },
+    {
+      "type": "daily",
       "date": "2026-12-07",
       "url": "issues/daily/2026/12/2026-12-07.html",
       "headline": "AI makers vow to let your agent skills move with you",

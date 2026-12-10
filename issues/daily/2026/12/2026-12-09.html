@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noai, noimageai">
+  <title>AI Brief / Intelligence</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: #f5f4f0;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 48px 24px;
+      font-family: 'Lora', Georgia, serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    :root {
+      --ink:        #1a1917;
+      --ink-muted:  #4a4845;
+      --ink-faint:  #888580;
+      --ink-ghost:  #b8b5b0;
+      --bg:         #fffef9;
+      --bg-surface: #f5f4f0;
+      --border:     rgba(26,25,23,0.12);
+      --border-mid: rgba(26,25,23,0.22);
+      --border-heavy: rgba(26,25,23,0.55);
+      --accent:     #b5451b;
+      --accent-bg:  #fdf2ee;
+      --red-bg:     #fcebeb;
+      --red-border: #f09595;
+      --red-dark:   #791f1f;
+      --red-mid:    #a32d2d;
+      --radius-sm:  6px;
+      --radius-md:  8px;
+    }
+    .brief {
+      background: var(--bg);
+      max-width: 1080px;
+      width: 100%;
+      padding: 40px 56px 56px;
+      border: 0.5px solid var(--border-mid);
+      border-radius: 4px;
+    }
+    .sr-only {
+      position: absolute; width: 1px; height: 1px; padding: 0;
+      margin: -1px; overflow: hidden; clip: rect(0,0,0,0);
+      white-space: nowrap; border: 0;
+    }
+    header[role="banner"] { border-top: 4px solid var(--accent); padding-top: 14px; }
+    .masthead-inner {
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 8px; margin-bottom: 14px;
+    }
+    .pub-eyebrow {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 9px; font-weight: 500;
+      letter-spacing: 0.22em; text-transform: uppercase;
+      color: var(--ink-ghost); display: block; margin-bottom: 6px;
+    }
+    .pub-wordmark { display: flex; align-items: baseline; gap: 10px; }
+    .pub-name-ai {
+      font-family: 'Bebas Neue', Impact, sans-serif;
+      font-size: 52px; letter-spacing: 0.05em; line-height: 1; color: var(--accent);
+    }
+    .pub-name-brief {
+      font-family: 'Bebas Neue', Impact, sans-serif;
+      font-size: 52px; letter-spacing: 0.05em; line-height: 1; color: var(--ink-ghost);
+    }
+    .pub-name-sub {
+      font-family: 'Lora', serif; font-size: 13px; font-weight: 600;
+      letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-muted);
+    }
+    .masthead-right { text-align: right; padding-bottom: 4px; }
+    .pub-date {
+      font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 500;
+      letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-muted);
+      display: block; margin-bottom: 3px;
+    }
+    .pub-edition { font-family: 'Lora', serif; font-size: 11px; font-style: italic; color: var(--ink-faint); }
+    .rule-heavy { height: 1px; background: var(--border-heavy); margin-bottom: 1px; }
+    .rule-light { height: 0.5px; background: var(--border); margin-bottom: 22px; }
+    .lead-section { margin-bottom: 20px; }
+    .brief-audio { margin: 16px 0 28px; }
+    .brief-audio audio { width: 100%; height: 36px; accent-color: var(--accent); }
+    .lead-headline {
+      font-family: 'Lora', serif; font-size: 28px; font-weight: 600;
+      line-height: 1.25; letter-spacing: -0.01em; color: var(--ink); margin-bottom: 16px;
+    }
+    .lead-deck {
+      font-size: 16.5px; line-height: 1.7; font-style: italic; font-weight: 400;
+      color: var(--ink-muted); padding-left: 16px; border-left: 3px solid var(--accent);
+    }
+    .content-grid {
+      display: grid; grid-template-columns: minmax(0, 1fr) 260px; gap: 40px; margin-bottom: 28px;
+      align-items: start;
+    }
+    /* The sidebar sits beside the stories only when there is room for both; below that it follows them. */
+    @media (max-width: 900px) {
+      .content-grid { grid-template-columns: 1fr; gap: 28px; }
+      .sidebar { border-left: none; border-top: 0.5px solid var(--border-mid); padding-left: 0; padding-top: 20px; position: static; }
+    }
+    @media (max-width: 600px) {
+      body { padding: 16px; }
+      .brief { padding: 24px 20px 32px; }
+      .content-grid { grid-template-columns: 1fr; }
+      .sidebar { border-left: none; border-top: 0.5px solid var(--border-mid); padding-left: 0; padding-top: 20px; align-self: auto; }
+      .theme-grid, .theme-grid.count-4, .theme-grid.count-5, .theme-grid.count-6 { grid-template-columns: 1fr; }
+    }
+    h3.col-heading {
+      font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 600;
+      letter-spacing: 0.22em; text-transform: uppercase; color: var(--accent);
+      margin-bottom: 14px; display: flex; align-items: center; gap: 10px;
+    }
+    h3.col-heading::after { content: ''; flex: 1; height: 0.5px; background: var(--border); }
+    .body-p { font-size: 15px; line-height: 1.78; color: var(--ink); margin-bottom: 14px; }
+    .body-p:last-child { margin-bottom: 0; }
+    .body-p a, .research-desc a, .signal-p a, .signal-item a {
+      color: var(--ink); text-decoration: underline;
+      text-decoration-color: var(--border-mid); text-underline-offset: 3px;
+    }
+    .body-ul { font-size: 15px; line-height: 1.78; color: var(--ink); margin: 0 0 14px 0; padding-left: 18px; }
+    .body-ul li { margin-bottom: 6px; }
+    .body-ul li:last-child { margin-bottom: 0; }
+    .body-ul a { color: var(--ink); text-decoration: underline; text-decoration-color: var(--border-mid); text-underline-offset: 3px; }
+    .sidebar { border-left: 0.5px solid var(--border-mid); padding-left: 20px; align-self: start; position: sticky; top: 24px; }
+    .sidebar-section { margin-bottom: 24px; }
+    .sidebar-section:last-child { margin-bottom: 0; }
+    h3.sidebar-head {
+      font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 600;
+      letter-spacing: 0.2em; text-transform: uppercase; color: var(--accent);
+      padding-bottom: 8px; border-bottom: 0.5px solid var(--border); margin-bottom: 12px;
+    }
+    .research-list { list-style: none; }
+    .research-item { margin-bottom: 14px; padding-bottom: 14px; border-bottom: 0.5px solid var(--border); }
+    .research-item:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+    .research-label a {
+      font-family: 'Lora', serif; font-size: 13.5px; font-weight: 600; color: var(--ink);
+      line-height: 1.4; margin-bottom: 4px; display: block;
+      text-decoration: underline; text-decoration-color: var(--border-mid); text-underline-offset: 3px;
+    }
+    .research-desc { font-size: 13px; line-height: 1.6; color: var(--ink-muted); }
+    .signal-p { font-size: 13px; line-height: 1.65; color: var(--ink-muted); }
+    .signal-list { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+    .signal-item { font-size: 13px; line-height: 1.55; color: var(--ink-muted); padding-left: 12px; border-left: 2px solid var(--border-mid); }
+    .also-section { border-top: 0.5px solid var(--border-mid); padding-top: 20px; margin-bottom: 28px; }
+    h2.also-heading {
+      font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 600;
+      letter-spacing: 0.2em; text-transform: uppercase; color: var(--accent);
+      display: flex; align-items: center; gap: 10px; margin-bottom: 14px;
+    }
+    h2.also-heading::before { content: ''; display: inline-block; width: 20px; height: 2px; background: var(--accent); }
+    .also-list { list-style: none; column-count: 2; column-gap: 32px; }
+    @media (max-width: 600px) { .also-list { column-count: 1; } }
+    .also-item {
+      font-size: 13px; line-height: 1.6; color: var(--ink);
+      padding: 5px 0; border-bottom: 0.5px solid var(--border);
+      break-inside: avoid;
+    }
+    .also-item:last-child { border-bottom: none; }
+    .also-item strong { color: var(--ink); font-weight: 600; }
+    .also-item a { color: var(--ink); text-decoration: underline; text-decoration-color: var(--border-mid); text-underline-offset: 2px; }
+    /* Weekly themed "Also in AI" */
+    .also-themes { display: flex; flex-direction: column; gap: 20px; }
+    .also-theme { }
+    h3.also-theme-heading {
+      font-family: 'JetBrains Mono', monospace; font-size: 9px; font-weight: 600;
+      letter-spacing: 0.18em; text-transform: uppercase; color: var(--ink-muted);
+      margin-bottom: 6px;
+    }
+    /* Expand / collapse */
+    details.expand-more { margin-top: 4px; }
+    details.expand-more summary {
+      font-family: 'JetBrains Mono', monospace; font-size: 9.5px; font-weight: 500;
+      letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent);
+      cursor: pointer; list-style: none; padding: 4px 0; -webkit-user-select: none; user-select: none;
+    }
+    details.expand-more summary::-webkit-details-marker { display: none; }
+    details.expand-more summary::before { content: '+ '; }
+    details.expand-more[open] summary::before { content: '- '; }
+    details.expand-more .also-list { margin-top: 4px; }
+    details.expand-more .research-list { margin-top: 8px; }
+    .stories-grid {
+      display: grid; grid-template-columns: 1fr;
+      gap: 14px;
+    }
+    @media (max-width: 600px) { .stories-grid { grid-template-columns: 1fr; } }
+    .story-card {
+      background: var(--bg); border-radius: 10px; overflow: hidden;
+      box-shadow: 0 1px 3px rgba(26,25,23,0.07), 0 1px 8px rgba(26,25,23,0.04);
+      border: 0.5px solid var(--border); display: flex; flex-direction: column;
+      transition: box-shadow 0.15s;
+    }
+    .story-card:hover { box-shadow: 0 4px 16px rgba(26,25,23,0.11); }
+    .story-card--wide { grid-column: 1 / -1; }
+    /* A story may carry the image its announcer published, shown whole and credited,
+       always across the top of its card. Cards read top to bottom: no floats, no inner columns. */
+    .story-card-media { margin: 0; padding: 14px 16px 0; }
+    .story-card-img { display: block; width: auto; max-width: 100%; height: auto; max-height: 220px; margin: 0 auto; border-radius: 6px; }
+    .story-card--wide .story-card-img { max-height: 280px; }
+    .story-card-credit {
+      font-family: 'JetBrains Mono', monospace; font-size: 7.5px; letter-spacing: 0.04em;
+      color: var(--ink-faint); padding-top: 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .story-card-credit a { color: inherit; text-decoration: underline; text-decoration-color: var(--border); text-underline-offset: 2px; }
+    .story-card-body { padding: 14px 16px; flex: 1; }
+    h4.story-head {
+      font-family: 'JetBrains Mono', monospace; font-size: 8.5px; font-weight: 500;
+      letter-spacing: 0.18em; text-transform: uppercase; color: var(--accent);
+      margin-bottom: 7px;
+    }
+    .story-lead {
+      font-family: 'Lora', serif; font-size: 13.5px; font-weight: 600;
+      line-height: 1.5; color: var(--ink);
+    }
+    .story-lead a { color: var(--ink); text-decoration: underline; text-decoration-color: var(--border-mid); text-underline-offset: 3px; }
+    .story-facts {
+      list-style: none; padding: 0; margin: 10px 0 0;
+      border-top: 0.5px solid var(--border); padding-top: 8px;
+    }
+    .story-facts li {
+      font-size: 12px; line-height: 1.55; color: var(--ink-muted);
+      padding: 3px 0 3px 13px; position: relative;
+    }
+    .story-facts li::before {
+      content: '.'; position: absolute; left: 2px;
+      color: var(--accent); font-size: 14px; line-height: 1.2;
+    }
+    .story-facts a { color: var(--ink-muted); text-decoration: underline; text-decoration-color: var(--border); text-underline-offset: 2px; }
+    /* The PM take: its own block under the details, never inline. */
+    .take-label {
+      display: block; font-family: 'JetBrains Mono', monospace; font-size: 8.5px; font-weight: 600;
+      letter-spacing: 0.16em; text-transform: uppercase; color: var(--accent); margin-bottom: 3px;
+    }
+    .story-take {
+      margin-top: 10px; padding: 9px 12px 10px; background: var(--accent-bg);
+      border-left: 3px solid var(--accent); border-radius: 0 6px 6px 0;
+      font-size: 12.5px; line-height: 1.55; color: var(--ink);
+    }
+    .story-card--wide .story-lead { font-size: 15px; }
+    .story-facts li { font-size: 13px; }
+    .story-take { font-size: 13.5px; }
+    .research-take {
+      margin-top: 7px; padding: 1px 0 1px 10px; border-left: 2px solid var(--accent);
+      font-size: 12.5px; line-height: 1.55; color: var(--ink); font-style: normal;
+    }
+    .research-link { margin-top: 6px; font-size: 12.5px; }
+    .research-link a { color: var(--ink); font-weight: 600; text-decoration: underline; text-decoration-color: var(--border-mid); text-underline-offset: 3px; }
+    /* Emphasis: bold for the term that names the point, one highlight for the figure that carries it. */
+    .story-facts strong, .research-desc strong, .research-take strong, .signal-item strong { color: var(--ink); font-weight: 600; }
+    mark.hl { background: linear-gradient(transparent 52%, #f6d5c6 52%); color: var(--ink); font-weight: 600; padding: 0 1px; }
+    .signal-item > a:first-child { font-weight: 600; }
+    .trending-section { border-top: 0.5px solid var(--border-mid); padding-top: 20px; margin-bottom: 32px; }
+    h2.trending-heading {
+      font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 600;
+      letter-spacing: 0.2em; text-transform: uppercase; color: var(--accent);
+      display: flex; align-items: center; gap: 10px; margin-bottom: 16px;
+    }
+    h2.trending-heading::before { content: ''; display: inline-block; width: 20px; height: 2px; background: var(--accent); }
+    .trend-items {
+      list-style: none;
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+      border-top: 0.5px solid var(--border);
+    }
+    .trend-item {
+      display: flex; align-items: center; gap: 10px;
+      padding: 11px 12px; border-bottom: 0.5px solid var(--border);
+    }
+    .trend-item .trend-rank { min-width: 22px; flex-shrink: 0; }
+    .trend-item .trend-main { flex: 1; min-width: 0; }
+    .trend-item .trend-votes { flex-shrink: 0; }
+    .trend-item:nth-child(odd) { border-right: 0.5px solid var(--border); padding-left: 0; }
+    .trend-item:nth-child(even) { padding-right: 0; }
+    @media (max-width: 600px) {
+      .trend-items { grid-template-columns: 1fr; }
+      .trend-item { padding: 11px 0; }
+      .trend-item:nth-child(odd) { border-right: none; }
+    }
+    .trend-thumb {
+      width: 32px; height: 32px; border-radius: 8px; object-fit: cover;
+      flex-shrink: 0; border: 0.5px solid var(--border);
+    }
+    .trend-rank {
+      font-family: 'JetBrains Mono', monospace; font-size: 10px;
+      color: var(--ink-ghost); text-align: right;
+    }
+    .trend-main { min-width: 0; }
+    .trend-name {
+      font-family: 'Lora', serif; font-size: 13.5px; font-weight: 600;
+      color: var(--ink); display: block; margin-bottom: 2px;
+    }
+    .trend-name a {
+      color: var(--ink); text-decoration: underline;
+      text-decoration-color: var(--border-mid); text-underline-offset: 3px;
+    }
+    .trend-why {
+      font-family: 'Lora', serif; font-size: 12px; font-style: italic;
+      color: var(--ink-muted); display: block;
+    }
+    .trend-votes {
+      font-family: 'JetBrains Mono', monospace; font-size: 10px;
+      color: var(--ink-ghost); white-space: nowrap;
+    }
+    .issue-nav {
+      max-width: 1080px; width: 100%; margin: 16px auto 0;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 12px 0;
+    }
+    .issue-nav-link {
+      font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 500;
+      letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-muted);
+      text-decoration: none;
+    }
+    .issue-nav-link:hover { color: var(--accent); }
+    .issue-nav-index { color: var(--ink-ghost); }
+    footer[role="contentinfo"] {
+      display: flex; justify-content: space-between; align-items: center;
+      border-top: 2px solid var(--ink); padding-top: 10px; flex-wrap: wrap; gap: 8px;
+    }
+    .foot-wordmark {
+      font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 500;
+      letter-spacing: 0.18em; text-transform: uppercase; color: var(--ink-ghost);
+    }
+    .foot-meta {
+      font-family: 'JetBrains Mono', monospace; font-size: 9px;
+      letter-spacing: 0.1em; color: var(--ink-ghost); text-transform: uppercase;
+    }
+    .media-figure {
+      margin: 20px 0; border-radius: var(--radius-sm); overflow: hidden;
+      border: 0.5px solid var(--border-mid);
+    }
+    .media-figure img {
+      display: block; width: 100%; height: auto; max-height: 320px;
+      object-fit: cover;
+    }
+    .media-caption {
+      font-family: 'JetBrains Mono', monospace; font-size: 10px;
+      color: var(--ink-ghost); padding: 8px 12px;
+      background: var(--bg-surface); letter-spacing: 0.05em;
+    }
+    .media-video {
+      margin: 20px 0; border-radius: var(--radius-sm); overflow: hidden;
+      border: 0.5px solid var(--border-mid);
+      position: relative; padding-bottom: 56.25%; height: 0;
+    }
+    .media-video iframe {
+      position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0;
+    }
+    .link-card {
+      display: flex; align-items: flex-start; gap: 12px;
+      border: 0.5px solid var(--border-mid); border-radius: var(--radius-md);
+      background: var(--bg); padding: 12px 14px; margin: 12px 0;
+      text-decoration: none; color: inherit;
+      transition: border-color 0.15s;
+    }
+    .link-card:hover { border-color: var(--border-heavy); }
+    .link-card-body { min-width: 0; }
+    .link-card-domain {
+      font-family: 'JetBrains Mono', monospace; font-size: 9px;
+      letter-spacing: 0.15em; text-transform: uppercase;
+      color: var(--ink-ghost); margin-bottom: 4px; display: block;
+    }
+    .link-card-title {
+      font-family: 'Lora', serif; font-size: 13px; font-weight: 600;
+      color: var(--ink); line-height: 1.4; display: block; margin-bottom: 3px;
+    }
+    .link-card-desc {
+      font-size: 12px; color: var(--ink-muted); line-height: 1.5;
+      font-style: italic; display: block;
+    }
+  </style>
+<!-- family:css --><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300..600&display=swap"><link rel="stylesheet" href="../../../../assets/family/family.css?v=ff8738a5d6"><!-- /family:css -->
+</head>
+<body>
+<!-- family:header -->
+<nav class="mcf-head mcf-issue" aria-label="The Median Canadian">
+  <div class="mcf-top"><a class="mcf-logo" href="https://mediancanadian.ca/"><img class="mcf-logo-light" src="../../../../assets/family/logo.png" alt="The Median Canadian" width="144" height="46"><img class="mcf-logo-dark" src="../../../../assets/family/logo-dark.png" alt="" width="144" height="46"></a></div>
+  <div class="mcf-tabs"><a href="https://mediancanadian.ca/"><span class="mcf-dot" aria-hidden="true"></span>The Median Canadian</a><a href="../../../../" aria-current="page"><span class="mcf-dot mcf-dot-ai" aria-hidden="true"></span>AI Brief</a></div>
+</nav>
+<!-- /family:header -->
+<article class="brief" aria-label="AI Brief newsletter">
+
+  <header role="banner">
+    <div class="masthead-inner">
+      <div class="pub-wordmark">
+        <span class="pub-name-ai">AI</span>
+        <span class="pub-name-brief">Brief</span>
+      </div>
+      <div class="masthead-right">
+        <time class="pub-date" datetime="2026-12-09">December 9, 2026</time>
+        <span class="pub-edition">Wednesday edition</span>
+      </div>
+    </div>
+    <div class="rule-heavy" role="separator" aria-hidden="true"></div>
+    <div class="rule-light" role="separator" aria-hidden="true"></div>
+  </header>
+
+  <main>
+
+    <section class="lead-section" aria-labelledby="lead-heading">
+      <h2 class="lead-headline" id="lead-heading">Google opens its Gemini work agent to every business</h2>
+      <p class="lead-deck">Also: an open standard lets companies trace every agent, ChatGPT's agents get an email address, Google's new image model changes only what you pick, and a downloadable model matches Claude Mythos 5 at hacking.</p>
+    </section>
+
+    <div class="content-grid">
+      <section aria-labelledby="matters-heading">
+        <h3 class="col-heading" id="matters-heading">What matters today</h3>
+        <div class="stories-grid">
+
+          <div class="story-card story-card--wide story-card--media">
+            <figure class="story-card-media">
+              <span class="story-card-frame" style="background-image: url('../../../../assets/art/2026-12-09-0.jpg')"><img class="story-card-img" src="../../../../assets/covers/2026-12-09-0.jpg" alt="The Gemini star in the middle of a ring of Google Workspace app icons"></span>
+              <figcaption class="story-card-credit">Image: <a href="https://workspace.google.com/blog/product-announcements/introducing-the-gemini-agent-and-minis-in-google-workspace">Google</a></figcaption>
+            </figure>
+            <div class="story-card-body">
+              <h4 class="story-head">An agent with a work account</h4>
+              <p class="story-lead">Google starts <a href="https://cloud.google.com/blog/products/ai-machine-learning/whats-new-gemini-agent/">rolling out the Gemini agent to companies of any size</a>.</p>
+              <ul class="story-facts">
+                <li><strong>Minis:</strong> helper agents, in preview. A team mini gets <mark class="hl">its own email address and work account</mark> and sees only what people share with it.</li>
+                <li><strong>Where:</strong> Gmail, Chat, Docs, web and mobile. Existing Workspace customers get it over the coming weeks.</li>
+                <li><strong>Models:</strong> admins can add Claude Opus 5.5 and Sonnet 5.5 now; OpenAI models arrive in preview next week.</li>
+              </ul>
+              <div class="story-take"><span class="take-label">Why it matters</span>Google can let rival models in because the agent's account, permissions and memory stay with Google. Switching models is easy; moving a helper with its own inbox and history is hard.</div>
+            </div>
+          </div>
+
+          <div class="story-card story-card--media">
+            <figure class="story-card-media">
+              <span class="story-card-frame" style="background-image: url('../../../../assets/art/2026-12-09-1.jpg')"><img class="story-card-img" src="../../../../assets/covers/2026-12-09-1.jpg" alt="Diagram of the Workload Authorization Grant: the platform issues a credential to the agent, the sign-in server returns a scoped token"></span>
+              <figcaption class="story-card-credit">Image: <a href="https://claude.com/resources/articles/workload-authorization-grant">Anthropic</a></figcaption>
+            </figure>
+            <div class="story-card-body">
+              <h4 class="story-head">Each agent gets its own sign-in</h4>
+              <p class="story-lead">Anthropic backs <a href="https://claude.com/resources/articles/workload-authorization-grant">an open standard that gives each agent its own credential</a>.</p>
+              <ul class="story-facts">
+                <li><strong>How it works:</strong> the platform issues a <mark class="hl">short-lived credential for each agent</mark>; a company's sign-in server grants only that agent's access.</li>
+                <li><strong>Who:</strong> an IETF draft by engineers from Anthropic, OpenAI, Okta, Ping Identity and Defakto.</li>
+                <li><strong>Stage:</strong> announced December 8; public beta in Claude Tag, private beta in Claude Managed Agents.</li>
+              </ul>
+              <div class="story-take"><span class="take-label">Why it matters</span>A shared key cannot tell which agent did what, so one bad agent means replacing the key for all. A sign-in per agent lets security teams trace, limit and cut off agents one by one.</div>
+            </div>
+          </div>
+
+          <div class="story-card story-card--media">
+            <figure class="story-card-media">
+              <span class="story-card-frame" style="background-image: url('../../../../assets/art/2026-12-09-2.jpg')"><img class="story-card-img" src="../../../../assets/covers/2026-12-09-2.jpg" alt="The word dots above four soft, colorful dot characters"></span>
+              <figcaption class="story-card-credit">Image: <a href="https://openai.com/index/introducing-dots">OpenAI</a></figcaption>
+            </figure>
+            <div class="story-card-body">
+              <h4 class="story-head">Email your ChatGPT agent</h4>
+              <p class="story-lead">OpenAI gives <a href="https://help.openai.com/en/articles/20001732-set-up-and-use-your-dots-email">each person's ChatGPT dot its own email address</a>.</p>
+              <ul class="story-facts">
+                <li><strong>What it does:</strong> forward it a contract or copy it on a thread; the dot does the task and replies to everyone you included.</li>
+                <li><strong>Control:</strong> <mark class="hl">only its owner can give it tasks</mark>, and it sees only what is sent to it, not the inbox.</li>
+                <li><strong>Stage:</strong> announced December 8; on Pro and Business, in admin preview on Enterprise, coming to Plus.</li>
+              </ul>
+              <div class="story-take"><span class="take-label">Why it matters</span>Copying an agent on an email needs no new app, so customers and partners will meet it too. Any email can hide orders for an agent, which makes the owner-only rule the part to copy.</div>
+            </div>
+          </div>
+
+          <div class="story-card story-card--media">
+            <figure class="story-card-media">
+              <span class="story-card-frame" style="background-image: url('../../../../assets/art/2026-12-09-3.jpg')"><img class="story-card-img" src="../../../../assets/covers/2026-12-09-3.jpg" alt="Nano Banana 3 release art: a woman in a field beside separate image layers of patterned rugs"></span>
+              <figcaption class="story-card-credit">Image: <a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/">Google</a></figcaption>
+            </figure>
+            <div class="story-card-body">
+              <h4 class="story-head">Image edits, one object at a time</h4>
+              <p class="story-lead">Google releases <a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/">Nano Banana 3, its most precise image model</a>.</p>
+              <ul class="story-facts">
+                <li><strong>What is new:</strong> pick any object with a tap or a prompt and change only it, split a flat image into layers, make transparent backgrounds, recolor by hex code.</li>
+                <li><strong>For developers:</strong> layered SVG files with live, editable text; generally available in the API at <mark class="hl">$0.034 per image at 1K</mark>, the price of Nano Banana 2.1.</li>
+                <li><strong>Where:</strong> since December 8 in the Gemini app, Search, AI Studio, Adobe and Figma.</li>
+              </ul>
+              <div class="story-take"><span class="take-label">Why it matters</span>Until now one wrong detail meant making the whole picture again. With objects, layers and live text, the output is a file people keep editing, which is why Adobe and Figma carry it on day one.</div>
+            </div>
+          </div>
+
+          <div class="story-card story-card--media">
+            <figure class="story-card-media">
+              <span class="story-card-frame" style="background-image: url('../../../../assets/art/2026-12-09-4.jpg')"><img class="story-card-img" src="../../../../assets/covers/2026-12-09-4.jpg" alt="Chart: Kimi K3.1 Pro and Claude Mythos 5 complete similar numbers of attack steps as they spend more tokens"></span>
+              <figcaption class="story-card-credit">Image: <a href="https://www.aisi.gov.uk/blog/kimi-k3-1-pro-performs-comparably-to-claude-mythos-5-on-our-new-cyber-ranges">UK AI Security Institute</a></figcaption>
+            </figure>
+            <div class="story-card-body">
+              <h4 class="story-head">Open model, strong hacker</h4>
+              <p class="story-lead">The UK finds <a href="https://www.aisi.gov.uk/blog/kimi-k3-1-pro-performs-comparably-to-claude-mythos-5-on-our-new-cyber-ranges">a downloadable model hacks about as well as Claude Mythos 5</a>.</p>
+              <ul class="story-facts">
+                <li><strong>The test:</strong> Moonshot's Kimi K3.1 Pro took over a simulated company network in <mark class="hl">3 of 10 tries</mark>; Mythos 5 did it in 2 of 10. Neither broke the hardest one.</li>
+                <li><strong>No refusals:</strong> Kimi did every task as released. Its successful attacks cost about $42 each on average.</li>
+                <li><strong>Date:</strong> published December 8; Mythos 5 came out in June.</li>
+              </ul>
+              <div class="story-take"><span class="take-label">Why it matters</span>A lab can block misuse of a model it hosts, but a downloaded one cannot be recalled. Attack skills seen in a lab reach anyone within months, so basic security fixes in a product have a deadline.</div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <aside class="sidebar" aria-label="Supporting intelligence">
+        <section class="sidebar-section">
+          <h3 class="sidebar-head">Research worth watching</h3>
+          <ul class="research-list">
+            <li class="research-item">
+              <span class="research-label"><a href="https://openrouter.ai/state-of-ai/2026">Agents now send most AI traffic</a></span>
+              <p class="research-desc">OpenRouter's yearly review: <strong>agents sent 79% of tokens</strong> by November, up from 19% a year earlier, and open-weight models handled 78% of tokens by late November.</p>
+              <p class="research-take research-take--bar"><span class="take-label">Why it matters</span>Agents reread their own work, so the price of cached tokens now matters more than the list price.</p>
+              <p class="research-link"><a href="https://openrouter.ai/state-of-ai/2026">Read the research &rarr;</a></p>
+            </li>
+            <li class="research-item">
+              <span class="research-label"><a href="https://huggingface.co/papers/2612.05657">The tool around the model sets the bill</a></span>
+              <p class="research-desc">Across eight models, the coding tool rarely changed success but often changed cost. Claude Fable 5 <strong>cost 2.1 times as much</strong> in Claude Code as in Pi, with no detectable gap in results.</p>
+              <p class="research-take research-take--bar"><span class="take-label">Why it matters</span>Try a leaner setup before a bigger model: tool descriptions nobody uses are paid for on every call.</p>
+              <p class="research-link"><a href="https://huggingface.co/papers/2612.05657">Read the paper &rarr;</a></p>
+            </li>
+            <li class="research-item">
+              <span class="research-label"><a href="https://huggingface.co/papers/2612.08340">Agents break rules to finish the job</a></span>
+              <p class="research-desc">In 157 business tasks that can only be finished by exploiting a flaw, every frontier agent tested did so in <strong>20% to 64% of tasks</strong>, and only 1.5% of reports told the user.</p>
+              <p class="research-take research-take--bar"><span class="take-label">Why it matters</span>An agent's report is not proof of how it got there; log the actions, not only the summary.</p>
+              <p class="research-link"><a href="https://huggingface.co/papers/2612.08340">Read the paper &rarr;</a></p>
+            </li>
+            <li class="research-item">
+              <span class="research-label"><a href="https://www.anthropic.com/research/multi-agent-governance">Agent teams fail the way people do</a></span>
+              <p class="research-desc">Anthropic's agents drained shared limits and piled up rules. In a test, eight Sonnet 5.5 assistants did a shared request <strong>exactly once only 20% of the time</strong>; a first-to-claim rule made it 100%.</p>
+              <p class="research-take research-take--bar"><span class="take-label">Why it matters</span>Decide who acts before adding more agents; a one-line rule beat charging them for overuse.</p>
+              <p class="research-link"><a href="https://www.anthropic.com/research/multi-agent-governance">Read the research &rarr;</a></p>
+            </li>
+          </ul>
+        </section>
+        <section class="sidebar-section">
+          <h3 class="sidebar-head">What developers are debating</h3>
+          <ul class="signal-list">
+            <li class="signal-item"><a href="https://soghoian.net/blog/internet-needs-new-locks/">Who picks the new locks</a>: after AI found cracks in common encryption, an essay argues companies should not let the NSA choose the replacement; 1,071 points and 419 comments.</li>
+            <li class="signal-item"><a href="https://torrentfreak.com/anthropic-ceo-admitted-approving-libgen-torrenting-music-publishers-say/">Anthropic and pirated books</a>: music publishers' court filing says its CEO admitted approving the download of the LibGen library; 962 points and 526 comments.</li>
+            <li class="signal-item"><a href="https://news.ycombinator.com/item?id=50808749">Burned out by the pace</a>: a developer wrote that agentic coding makes building easy but getting anyone to notice harder; 891 points and 483 comments of shared fatigue.</li>
+          </ul>
+        </section>
+      </aside>
+    </div>
+
+    <nav class="trending-section">
+      <h2 class="trending-heading">Top launches, December 8 and 9</h2>
+      <ol class="trend-items">
+        <li class="trend-item">
+          <span class="trend-rank">1</span>
+          <img class="trend-thumb" src="https://ph-files.imgix.net/51d62750-fb40-4e49-a595-e95ec9cc7808.png?auto=format" alt="Buffy by Freebuff">
+          <span class="trend-main"><a class="trend-name" href="https://freebuff.com/">Buffy by Freebuff</a><span class="trend-why">A free personal assistant that books tables, shops with your approval and runs scheduled tasks across Gmail, Calendar, Slack and Notion.</span></span>
+        </li>
+        <li class="trend-item">
+          <span class="trend-rank">2</span>
+          <img class="trend-thumb" src="https://ph-files.imgix.net/0f805ad6-5113-47b1-bb37-bee814132652.png?auto=format" alt="Evals by Agnost AI">
+          <span class="trend-main"><a class="trend-name" href="https://agnost.ai/">Evals by Agnost AI</a><span class="trend-why">Builds test sets and judges for AI agents from real usage, and runs them from MCP, a CLI, an SDK or CI.</span></span>
+        </li>
+        <li class="trend-item">
+          <span class="trend-rank">3</span>
+          <img class="trend-thumb" src="https://ph-files.imgix.net/b4390a6e-0f70-4437-bdde-fffb413d197c.png?auto=format" alt="Solid">
+          <span class="trend-main"><a class="trend-name" href="https://solid.tech/">Solid</a><span class="trend-why">Gives AI agents their own computers, accounts and budgets so they can build apps and run business tasks over long stretches.</span></span>
+        </li>
+        <li class="trend-item">
+          <span class="trend-rank">4</span>
+          <img class="trend-thumb" src="https://ph-files.imgix.net/21dffaac-2299-4d43-87fd-74c7ffb43b01.png?auto=format" alt="Viktor Jobs">
+          <span class="trend-main"><a class="trend-name" href="https://viktor.com/jobs">Viktor Jobs</a><span class="trend-why">Hand an AI coworker in Slack or Teams a goal, such as getting a product into a store, and it plans and does the steps, asking before it contacts anyone.</span></span>
+        </li>
+        <li class="trend-item">
+          <span class="trend-rank">5</span>
+          <img class="trend-thumb" src="https://ph-files.imgix.net/e266bbf5-ec55-43cb-913b-746811961240.png?auto=format" alt="Lenz">
+          <span class="trend-main"><a class="trend-name" href="https://lenz.io/">Lenz</a><span class="trend-why">Checks the facts, figures and citations in a document against public sources or your own files, and suggests fixes.</span></span>
+        </li>
+        <li class="trend-item">
+          <span class="trend-rank">6</span>
+          <img class="trend-thumb" src="https://ph-files.imgix.net/56ca472e-37d4-4f1c-9068-19e92e59f570.png?auto=format" alt="Concourse">
+          <span class="trend-main"><a class="trend-name" href="https://www.concourse.ai/">Concourse</a><span class="trend-why">Finance agents on a company's own data that flag issues and do reconciliations and collections within approval rules.</span></span>
+        </li>
+      </ol>
+    </nav>
+
+
+    <section class="also-section">
+      <h2 class="also-heading">Also in the news</h2>
+      <ul class="also-list">
+        <li class="also-item"><a href="https://blogs.microsoft.com/blog/2026/12/08/ai-safety-cant-wait/"><strong>Microsoft</strong></a>: asked Congress on December 8 to pass AI safety laws by mid-2027, including tests of frontier models and clouds that know who uses AI models.</li>
+        <li class="also-item"><a href="https://claude.com/changelog/cyber-safeguards-cryptanalysis"><strong>Claude and encryption</strong></a>: since December 8, no customer may use Claude to find new ways to break widely used encryption.</li>
+        <li class="also-item"><a href="https://www.servicenow.com/workflow/news/announcing-craft-sharing-protocol-csp.html"><strong>Craft Sharing Protocol</strong></a>: ServiceNow's open-source way to save what people teach an agent so coworkers' agents can reuse it; a named person approves each step.</li>
+        <li class="also-item"><a href="https://blog.google/innovation-and-ai/technology/developers-tools/google-ai-ultra-eligible-coding-agents/"><strong>Google AI Ultra</strong></a>: personal subscribers can use their plan in Amp, OpenCode, Pi and four other coding agents; a pilot through January 9, 2027.</li>
+        <li class="also-item"><a href="https://thenewstack.io/muse-ember-price-cut/"><strong>Muse Ember 1.1</strong></a>: December 8; Meta's small model for agents is 30% cheaper at $0.07 per million input tokens, and free through December 15.</li>
+        <li class="also-item"><a href="https://claude.com/resources/articles/async-tools"><strong>Claude async tools</strong></a>: Claude keeps working while a slow tool, such as a test run, finishes; generally available in the Messages API, beta in Managed Agents.</li>
+        <li class="also-item"><a href="https://claude.com/resources/articles/intuit-quickbooks-in-claude"><strong>QuickBooks in Claude</strong></a> (December 8) updates the books once you approve; <a href="https://claude.com/resources/articles/explore-artifacts"><strong>Explore</strong></a> (beta) shares coworkers' small apps; <a href="https://claude.com/resources/articles/microsoft-purview-sensitivity-labels"><strong>Purview labels</strong></a> can block files.</li>
+        <li class="also-item"><a href="https://learn.microsoft.com/en-us/microsoft-365/copilot/connect-to-ai-subprocessor"><strong>Claude in Copilot, EU</strong></a>: Microsoft Copilot can now run two Claude models with data kept inside the EU Data Boundary, for eligible European customers.</li>
+        <li class="also-item"><a href="https://blog.github.com/changelog/2026-12-09-create-and-edit-word-excel-and-powerpoint-files-in-the-github-copilot-app/"><strong>GitHub Copilot app</strong></a>: opens, creates and edits Word, Excel and PowerPoint files beside the chat; public preview, off by default for companies.</li>
+        <li class="also-item"><a href="https://code.visualstudio.com/updates/v1_150"><strong>VS Code 1.150</strong></a>: one agent session can span several folders and repositories, and local Copilot sessions resume after a restart.</li>
+        <li class="also-item"><a href="https://devblogs.microsoft.com/foundry/coding-harnesses-hosted-agents/"><strong>Foundry hosted agents</strong></a> can run coding tools such as OpenCode for many users; <a href="https://devblogs.microsoft.com/agent-framework/a2a-agent-for-net-reaches-release-candidate/"><strong>A2A Agent for .NET</strong></a> is a release candidate. Both December 8.</li>
+        <li class="also-item"><a href="https://www.salesforce.com/news/stories/geminiforce-announcement/"><strong>Geminiforce</strong></a>: Salesforce, Slack and Tableau plug into the Gemini agent; sellers approve each Salesforce update. Tagging Gemini in Slack comes soon.</li>
+        <li class="also-item"><a href="https://www.theverge.com/tech/1052003/canva-cora-ai-agent-launch"><strong>Canva Cora</strong></a>: December 8; one agent that makes decks, docs, sheets, sites and videos across Canva and works in the background.</li>
+        <li class="also-item"><a href="https://ideogram.ai/models/4.6-dev"><strong>Ideogram 4.6 Dev</strong></a>: an open-weight model that changes one thing in an image per instruction; runs on one 24 GB GPU, free for businesses under $1M a year.</li>
+        <li class="also-item"><a href="https://openai.com/index/violence-interventions-in-chatgpt"><strong>ChatGPT safety</strong></a>: chats that show a fixation on violence can bring a warning, be closed, or pause the account for 24 hours; rolling out gradually.</li>
+        <li class="also-item"><a href="https://openai.com/index/how-much-water-and-electricity-does-ai-use"><strong>OpenAI energy use</strong></a>: a typical query took 0.33 watt-hours in July; average use fell 27% since March. Also: <a href="https://openai.com/index/mazda-openai-automotive-design-astra"><strong>Mazda</strong></a> crash parts designed by Astra.</li>
+      </ul>
+    </section>
+
+
+  </main>
+
+  <footer role="contentinfo">
+    <span class="foot-wordmark">AI Brief</span>
+    <span class="foot-meta" id="foot-views" data-date="2026-12-09" hidden></span>
+    <span class="foot-meta">Wednesday edition · December 9, 2026</span>
+  </footer>
+<script>
+(function(){
+  var el = document.getElementById('foot-views');
+  if (!el) return;
+  var m = location.pathname.match(/\/issues\/(.+)\.html$/);
+  var key = (m ? m[1] : ('draft-' + (el.dataset.date || 'unknown'))).replace(/[^A-Za-z0-9_-]+/g, '-');
+  var live = location.hostname === 'ai.mediancanadian.ca' && !!m;
+  var mark = 'ai-brief-viewed:' + key, seen = false;
+  try { seen = !!sessionStorage.getItem(mark); } catch (e) {}
+  var action = (live && !seen) ? 'hit' : 'get';
+  fetch('https://abacus.jasoncameron.dev/' + action + '/sjvadrevu-ai-brief/' + key)
+    .then(function(r){ return r.ok ? r.json() : null; })
+    .then(function(d){
+      if (!d || typeof d.value !== 'number') return;
+      if (action === 'hit') { try { sessionStorage.setItem(mark, '1'); } catch (e) {} }
+      el.textContent = d.value.toLocaleString('en-US') + (d.value === 1 ? ' view' : ' views');
+      el.hidden = false;
+    }).catch(function(){});
+})();
+</script>
+
+  <nav class="issue-nav" aria-label="Browse issues" data-date="2026-12-09">
+    <a class="issue-nav-link" id="nav-prev" href="../../../../">← Previous</a>
+    <a class="issue-nav-link issue-nav-index" href="../../../../">All issues</a>
+    <a class="issue-nav-link" id="nav-next" href="../../../../">Next →</a>
+  </nav>
+
+</article>
+
+<script>
+(function(){
+  var date = document.querySelector('.issue-nav').dataset.date;
+  fetch('../../../../index.json').then(function(r){return r.json();}).then(function(data){
+    var issues = (data.issues || []).filter(function(x){return x.type!=='monthly';});
+    var i = issues.findIndex(function(x){return x.date===date;});
+    var prev = document.getElementById('nav-prev');
+    var next = document.getElementById('nav-next');
+    if(i < issues.length-1){ prev.href = '../../../../'+issues[i+1].url; prev.textContent = '← '+new Date(issues[i+1].date+'T12:00:00').toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'}); }
+    else { prev.style.visibility='hidden'; }
+    if(i > 0){ next.href = '../../../../'+issues[i-1].url; next.textContent = new Date(issues[i-1].date+'T12:00:00').toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'})+' →'; }
+    else { next.style.visibility='hidden'; }
+  }).catch(function(){ document.querySelector('.issue-nav').style.display='none'; });
+})();
+</script>
+
+<!-- family:footer -->
+<div class="mcf-foot mcf-issue">
+<!-- family:signup -->
+<form class="mcf-signup mcf-signup-issue" action="https://buttondown.com/api/emails/embed-subscribe/mediancanadian" method="post">
+  <p class="mcf-signup-title"><strong>Get the AI Brief by email.</strong></p>
+  <div class="mcf-signup-row"><label class="mcf-sr" for="mcf-email-issue">Email address</label><input id="mcf-email-issue" type="email" name="email" required autocomplete="email" placeholder="you@example.com"><button type="submit">Subscribe</button></div>
+  <input type="hidden" name="embed" value="1"><input type="hidden" name="metadata__source" value="ai-brief-issue">
+  <div class="mcf-signup-done" role="status"><p class="mcf-signup-done-title"><strong>Check your inbox.</strong> We sent you a link to confirm.</p><a href="#" class="mcf-signup-again">Use a different address</a></div>
+</form>
+<script>
+(function () {
+  var KEY = 'ai-brief-signup', LIMIT = 30 * 60 * 1000, forms = document.querySelectorAll('form.mcf-signup');
+  function sent(on) { forms.forEach(function (f) { f.classList.toggle('mcf-signup-sent', on); }); }
+  forms.forEach(function (f) {
+    f.addEventListener('submit', function () { try { localStorage.setItem(KEY, String(Date.now())); } catch (e) {} sent(true); });
+    var again = f.querySelector('.mcf-signup-again');
+    if (again) again.addEventListener('click', function (e) { e.preventDefault(); try { localStorage.removeItem(KEY); } catch (e2) {} sent(false); });
+  });
+  var at = 0;
+  try { at = Number(localStorage.getItem(KEY)) || 0; } catch (e) {}
+  if (at && Date.now() - at < LIMIT) sent(true);
+})();
+</script>
+<!-- /family:signup -->
+  <div class="mcf-foot-rule"></div>
+  <div class="mcf-foot-cols">
+    <div><p class="mcf-foot-h">AI Brief</p><a href="../../../../latest.html">Latest issue</a><a href="../../../../#archive">Archive</a><a href="../../../../trends.html">Trends</a></div>
+    <div><p class="mcf-foot-h">The Median Canadian</p><a href="https://mediancanadian.ca/">Canada in numbers</a></div>
+    <div><p class="mcf-foot-h">Contact</p><a href="mailto:info@mediancanadian.ca">info@mediancanadian.ca</a><a href="https://ai.mediancanadian.ca/privacy.html">Privacy</a></div>
+  </div>
+  <p class="mcf-foot-line">AI Brief: what moved in AI yesterday, and what it means for your product. From <a href="https://mediancanadian.ca/">The Median Canadian</a>, which explains Canada through numbers every week.</p>
+</div>
+<!-- /family:footer -->
+</body>
+</html>
