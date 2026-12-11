@@ -2,6 +2,21 @@
   "issues": [
     {
       "type": "daily",
+      "date": "2026-12-10",
+      "url": "issues/daily/2026/12/2026-12-10.html",
+      "headline": "Claude's always-on work agent opens to all paid users",
+      "tags": ["Anthropic", "GitHub", "Microsoft", "Meta", "Google", "OpenAI", "Amazon", "Apple", "Databricks", "Grafana", "Perplexity", "Nvidia", "DeepSeek", "Black Forest Labs", "Stripe", "Alibaba", "GitLab"],
+      "stories": [
+        {"label": "Claude Duet opens to all", "text": "Anthropic opens Claude Duet, its always-on work agent, to all paid plans.", "image": {"src": "assets/covers/2026-12-10-0.jpg", "thumb": "assets/covers/2026-12-10-0.sm.jpg", "alt": "Claude Duet setting up an online shop through Stripe and Vercel", "credit": "Stripe", "credit_url": "https://stripe.com/blog/launch-and-grow-your-business-faster-with-stripe-in-claude-duet"}},
+        {"label": "Copilot scripts its tool calls", "text": "GitHub lets Copilot write small programs that chain its tool calls.", "image": {"src": "assets/art/2026-12-10-1.jpg", "thumb": "assets/art/2026-12-10-1.sm.jpg", "alt": "", "art": true}},
+        {"label": "Muse plugs into business apps", "text": "Meta connects its Muse agent to Xero, HubSpot, Adobe and more.", "image": {"src": "assets/covers/2026-12-10-2.jpg", "thumb": "assets/covers/2026-12-10-2.sm.jpg", "alt": "Muse surrounded by the logos of the business apps it connects to", "credit": "Meta", "credit_url": "https://about.fb.com/news/2026/12/muse-for-small-business-launches-in-australia/"}},
+        {"label": "Google's new speech-to-text", "text": "Google releases Gemini Transcribe Live 1 and Gemini Transcribe 1.", "image": {"src": "assets/covers/2026-12-10-3.jpg", "thumb": "assets/covers/2026-12-10-3.sm.jpg", "alt": "Voice Arena table: Gemini Transcribe Live 1 has the lowest streaming word error rate", "credit": "Google", "credit_url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-transcribe-1/"}},
+        {"label": "Anthropic raises its risk rating", "text": "Anthropic says its newest internal model makes catastrophic risk harder to rule out.", "image": {"src": "assets/covers/2026-12-10-4.jpg", "thumb": "assets/covers/2026-12-10-4.sm.jpg", "alt": "Anthropic illustration of a network of connected points", "credit": "Anthropic", "credit_url": "https://www.anthropic.com/news/risk-report-updates"}}
+      ],
+      "deck": "Also: Copilot learns to script its own tool calls, Meta's Muse plugs into small-business software, Google ships new speech-to-text models, and Anthropic raises its own risk rating."
+    },
+    {
+      "type": "daily",
       "date": "2026-12-09",
       "url": "issues/daily/2026/12/2026-12-09.html",
       "headline": "Google opens its Gemini work agent to every business",
