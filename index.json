@@ -2,6 +2,21 @@
   "issues": [
     {
       "type": "daily",
+      "date": "2026-12-13",
+      "url": "issues/daily/2026/12/2026-12-13.html",
+      "headline": "OpenAI's new top model can work on one task for a day",
+      "tags": ["Amazon", "Anthropic", "Baidu", "China Telecom", "Cloudflare", "Databricks", "DeepSeek", "GitHub", "Google", "Huawei", "Karman", "Lovable", "Meta", "Microsoft", "MiniMax", "Nvidia", "OpenAI", "Postman", "Sakana AI", "Salesforce", "SenseTime", "Slack", "SpaceXAI", "Tracebit", "Unitree", "Vercel", "Virginia", "White House", "aiXcoder", "xAI"],
+      "stories": [
+        {"label": "GPT-6.3 Astra arrives", "text": "OpenAI releases GPT-6.3 Astra, its new flagship model.", "image": {"src": "assets/covers/2026-12-13-0.jpg", "thumb": "assets/covers/2026-12-13-0.sm.jpg", "alt": "GPT-6.3 Astra release art over a field of stars", "credit": "OpenAI", "credit_url": "https://openai.com/index/introducing-gpt-6-3-astra"}},
+        {"label": "Slack takes agents in bulk", "text": "Slack lets company agent platforms add their agents in bulk.", "image": {"src": "assets/art/2026-12-13-1.jpg", "thumb": "assets/art/2026-12-13-1.sm.jpg", "alt": "", "art": true}},
+        {"label": "Decisions with odds", "text": "GitHub adds decision models to Copilot's SDK and command line.", "image": {"src": "assets/art/2026-12-13-2.jpg", "thumb": "assets/art/2026-12-13-2.sm.jpg", "alt": "", "art": true}},
+        {"label": "AI checks federal networks", "text": "Trump signs a memo telling agencies to find their weak spots with AI.", "image": {"src": "assets/art/2026-12-13-3.jpg", "thumb": "assets/art/2026-12-13-3.sm.jpg", "alt": "", "art": true}},
+        {"label": "UK probes Meta over agents", "text": "The UK competition regulator investigates Meta for keeping rival agents off WhatsApp.", "image": {"src": "assets/art/2026-12-13-4.jpg", "thumb": "assets/art/2026-12-13-4.sm.jpg", "alt": "", "art": true}}
+      ],
+      "deck": "Also: Slack takes company agents in bulk, Copilot gets decision models, the White House orders AI checks of federal networks, and the UK probes Meta's WhatsApp rules."
+    },
+    {
+      "type": "daily",
       "date": "2026-12-10",
       "url": "issues/daily/2026/12/2026-12-10.html",
       "headline": "Claude's always-on work agent opens to all paid users",
