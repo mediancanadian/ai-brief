@@ -2,6 +2,21 @@
   "issues": [
     {
       "type": "daily",
+      "date": "2026-12-14",
+      "url": "issues/daily/2026/12/2026-12-14.html",
+      "headline": "ChatGPT can now run your Mac in real time, by voice",
+      "tags": ["OpenAI", "Google", "DeepSeek", "Microsoft", "Amazon", "Anthropic", "Meta", "Apple", "Perplexity", "Cloudflare", "SpaceXSI", "Cognition", "Salesforce", "n8n", "Stripe", "UK CMA", "Kling AI"],
+      "stories": [
+        {"label": "ChatGPT drives your Mac", "text": "OpenAI launches Skydive, which operates a Mac live as you talk.", "image": {"src": "assets/covers/2026-12-14-0.jpg", "thumb": "assets/covers/2026-12-14-0.sm.jpg", "alt": "Skydive release art with the OpenAI and Skydive names", "credit": "OpenAI", "credit_url": "https://openai.com/index/meet-skydive"}},
+        {"label": "Gemini's free agent", "text": "Google opens a free Gemini agent that lives in one ongoing chat.", "image": {"src": "assets/covers/2026-12-14-1.jpg", "thumb": "assets/covers/2026-12-14-1.sm.jpg", "alt": "The Ask Gemini bar with camera and microphone buttons", "credit": "Google", "credit_url": "https://blog.google/innovation-and-ai/products/gemini-app/new-gemini-live-agent/"}},
+        {"label": "Claude builds your widgets", "text": "Anthropic lets you ask Claude to make your own phone widgets.", "image": {"src": "assets/covers/2026-12-14-2.jpg", "thumb": "assets/covers/2026-12-14-2.sm.jpg", "alt": "A meeting-prep widget made with Claude, with a Join button", "credit": "Anthropic", "credit_url": "https://claude.com/resources/articles/make-widgets"}},
+        {"label": "Attack agents hit updates", "text": "Microsoft traces a supply chain attack run with an AI attack tool.", "image": {"src": "assets/art/2026-12-14-3.jpg", "thumb": "assets/art/2026-12-14-3.sm.jpg", "alt": "", "art": true}},
+        {"label": "Claude picks the model", "text": "Anthropic lets Claude Enterprise pick the model for each chat.", "image": {"src": "assets/covers/2026-12-14-4.jpg", "thumb": "assets/covers/2026-12-14-4.sm.jpg", "alt": "Anthropic&#x27;s chart of which tasks Auto sends to Haiku, Sonnet and Opus 5.5", "credit": "Anthropic", "credit_url": "https://claude.com/resources/articles/auto-model-router"}}
+      ],
+      "deck": "Also: Google gives away an agent that works across your inbox, Claude builds your phone widgets, attackers run an AI agent, and Claude picks the model for you."
+    },
+    {
+      "type": "daily",
       "date": "2026-12-13",
       "url": "issues/daily/2026/12/2026-12-13.html",
       "headline": "OpenAI's new top model can work on one task for a day",
