@@ -2,6 +2,21 @@
   "issues": [
     {
       "type": "daily",
+      "date": "2026-12-15",
+      "url": "issues/daily/2026/12/2026-12-15.html",
+      "headline": "Salesforce brings marketing and quotes into Claude",
+      "tags": ["Salesforce", "Anthropic", "Google", "Nvidia", "GitHub", "Microsoft", "Meta", "OpenAI", "Moonshot AI", "Apple", "Alibaba", "DeepSeek", "Slack", "Sierra", "METR", "Goodfire"],
+      "stories": [
+        {"label": "Salesforce moves into Claude", "text": "Salesforce opens its Claude plugin to every Team and Enterprise customer.", "image": {"src": "assets/covers/2026-12-15-0.jpg", "thumb": "assets/covers/2026-12-15-0.sm.jpg", "alt": "Salesforce and Anthropic art showing Claude with prebuilt Salesforce skills and a pipeline chart", "credit": "Salesforce", "credit_url": "https://www.salesforce.com/news/stories/salesforce-in-claude-ga-announcement/"}},
+        {"label": "Agents get decision models", "text": "Google releases Gemini Decision 2, which answers with scores, not text.", "image": {"src": "assets/covers/2026-12-15-1.jpg", "thumb": "assets/covers/2026-12-15-1.sm.jpg", "alt": "Nvidia diagram of a decision model choosing between allow, ask a person and block", "credit": "Nvidia", "credit_url": "https://developer.nvidia.com/blog/nvidia-nemotron-3-5-decision-brings-fast-accurate-decisions-to-ai-agents/"}},
+        {"label": "Copilot tests its own work", "text": "GitHub lets Copilot run and click through apps on a cloud computer.", "image": {"src": "assets/art/2026-12-15-2.jpg", "thumb": "assets/art/2026-12-15-2.sm.jpg", "alt": "", "art": true}},
+        {"label": "Gemini runs Macs for free", "text": "Google makes computer use in the Gemini app for Mac free.", "image": {"src": "assets/art/2026-12-15-3.jpg", "thumb": "assets/art/2026-12-15-3.sm.jpg", "alt": "", "art": true}},
+        {"label": "Nvidia pulls back in China", "text": "Nvidia reportedly stops shipping China four chips that US rules allow.", "image": {"src": "assets/art/2026-12-15-4.jpg", "thumb": "assets/art/2026-12-15-4.sm.jpg", "alt": "", "art": true}}
+      ],
+      "deck": "Also: Google and Nvidia ship models that make an agent's small choices, Copilot tests apps on its own cloud computer, Gemini runs your Mac for free, and Nvidia pulls back from China."
+    },
+    {
+      "type": "daily",
       "date": "2026-12-14",
       "url": "issues/daily/2026/12/2026-12-14.html",
       "headline": "ChatGPT can now run your Mac in real time, by voice",
