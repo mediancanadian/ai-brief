@@ -2,6 +2,21 @@
   "issues": [
     {
       "type": "daily",
+      "date": "2026-12-16",
+      "url": "issues/daily/2026/12/2026-12-16.html",
+      "headline": "Your Claude account now signs you in to other apps",
+      "tags": ["Anthropic", "Google", "Meta", "Microsoft", "GitHub", "Salesforce", "Databricks", "xAI", "ByteDance", "Vercel", "Cognition", "Axiom Math", "Cyera", "OpenAI"],
+      "stories": [
+        {"label": "Sign in with Claude", "text": "Anthropic lets people sign up for plugins with their Claude account.", "image": {"src": "assets/covers/2026-12-16-0.jpg", "thumb": "assets/covers/2026-12-16-0.sm.jpg", "alt": "Logos of the apps people can sign in to with a Claude account", "credit": "Anthropic", "credit_url": "https://claude.com/resources/articles/connect-plugins-with-claude-account"}},
+        {"label": "Google's cyber model", "text": "Google DeepMind introduces Gemini Titanium, a model built for cyber defense.", "image": {"src": "assets/covers/2026-12-16-1.jpg", "thumb": "assets/covers/2026-12-16-1.sm.jpg", "alt": "Gemini Titanium release art: a shield shape with the name of the model", "credit": "Google DeepMind", "credit_url": "https://deepmind.google/blog/advancing-frontier-cyber-defense-with-gemini-titanium/"}},
+        {"label": "Voice AI that talks over you", "text": "Google releases Gemini Live Duplex 1, which listens, watches and speaks at once.", "image": {"src": "assets/covers/2026-12-16-2.jpg", "thumb": "assets/covers/2026-12-16-2.sm.jpg", "alt": "Bar chart: Gemini Live Duplex 1 scores 88.4% on Full-Duplex-Bench v1.5 against 80% for GPT-Live-1", "credit": "Google", "credit_url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/"}},
+        {"label": "Google Chat agents show progress", "text": "Google gives agents in Google Chat live progress and separate threads.", "image": {"src": "assets/covers/2026-12-16-3.jpg", "thumb": "assets/covers/2026-12-16-3.sm.jpg", "alt": "Google Chat with an Agents section in the sidebar and the past sessions of an agent", "credit": "Google", "credit_url": "https://workspaceupdates.googleblog.com/2026/12/ai-agents-in-google-chat-now-support-message-streaming-and-sessions-for-an-improved-experience.html"}},
+        {"label": "States sue AI makers", "text": "Four states sue the largest AI makers to halt their riskiest models.", "image": {"src": "assets/art/2026-12-16-4.jpg", "thumb": "assets/art/2026-12-16-4.sm.jpg", "alt": "", "art": true}}
+      ],
+      "deck": "Google keeps its new bug-hunting model for vetted defenders, ships voice AI that talks and listens at once, and four states ask a court to pause frontier models."
+    },
+    {
+      "type": "daily",
       "date": "2026-12-15",
       "url": "issues/daily/2026/12/2026-12-15.html",
       "headline": "Salesforce brings marketing and quotes into Claude",
