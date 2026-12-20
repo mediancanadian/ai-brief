@@ -2,6 +2,21 @@
   "issues": [
     {
       "type": "daily",
+      "date": "2026-12-19",
+      "url": "issues/daily/2026/12/2026-12-19.html",
+      "headline": "Figma's agent now edits designs from Slack threads",
+      "tags": ["Figma", "Slack", "Robinhood", "OpenAI", "xAI", "Meta", "Tencent", "Alibaba", "Palo Alto Networks", "Anthropic", "Google", "DeepSeek", "Perplexity", "LangChain"],
+      "stories": [
+        {"label": "Figma's agent joins Slack", "text": "Figma puts its design agent in Slack.", "image": {"src": "assets/art/2026-12-19-0.jpg", "thumb": "assets/art/2026-12-19-0.sm.jpg", "alt": "", "art": true}},
+        {"label": "Chatbots can place trades", "text": "Robinhood connects Muse, ChatGPT and Grok Bot to trading.", "image": {"src": "assets/covers/2026-12-19-1.jpg", "thumb": "assets/covers/2026-12-19-1.sm.jpg", "alt": "Robinhood release art with its wordmark beside glowing blue tiles", "credit": "Robinhood", "credit_url": "https://robinhood.com/newsroom/robinhood-muse-chatgpt-grokbot/"}},
+        {"label": "Tencent's agent adds a rival", "text": "Tencent's WorkBuddy adds Alibaba's Qwen4-Max.", "image": {"src": "assets/art/2026-12-19-2.jpg", "thumb": "assets/art/2026-12-19-2.sm.jpg", "alt": "", "art": true}},
+        {"label": "Palo Alto buys agent security", "text": "Palo Alto Networks agrees to buy Clutch Security.", "image": {"src": "assets/art/2026-12-19-3.jpg", "thumb": "assets/art/2026-12-19-3.sm.jpg", "alt": "", "art": true}},
+        {"label": "States sue to pause new AI", "text": "Four US states sue the largest AI labs over safety.", "image": {"src": "assets/art/2026-12-19-4.jpg", "thumb": "assets/art/2026-12-19-4.sm.jpg", "alt": "", "art": true}}
+      ],
+      "deck": "Robinhood lets chatbots place trades, Tencent's office agent adds a rival's model, Palo Alto buys an agent security firm, and four states sue AI labs."
+    },
+    {
+      "type": "daily",
       "date": "2026-12-18",
       "url": "issues/daily/2026/12/2026-12-18.html",
       "headline": "Google's new Gemini model makes agent work cheaper",
