@@ -2,6 +2,21 @@
   "issues": [
     {
       "type": "daily",
+      "date": "2026-12-18",
+      "url": "issues/daily/2026/12/2026-12-18.html",
+      "headline": "Google's new Gemini model makes agent work cheaper",
+      "tags": ["Google", "OpenAI", "Anthropic", "Meta", "Microsoft", "GitHub", "Prime Intellect", "xAI", "DeepSeek", "Alibaba", "Stripe"],
+      "stories": [
+        {"label": "Gemini Helium arrives", "text": "Google releases Gemini Helium, a new fast model.", "image": {"src": "assets/covers/2026-12-18-0.jpg", "thumb": "assets/covers/2026-12-18-0.sm.jpg", "alt": "Gemini Helium release art", "credit": "Google", "credit_url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/"}},
+        {"label": "ChatGPT sees while it talks", "text": "OpenAI launches GPT-Live-1.2, a voice model that also watches video.", "image": {"src": "assets/covers/2026-12-18-1.jpg", "thumb": "assets/covers/2026-12-18-1.sm.jpg", "alt": "A phone pointed at a table during a live video chat in ChatGPT Voice", "credit": "OpenAI", "credit_url": "https://openai.com/index/introducing-gpt-live-1-2"}},
+        {"label": "Agents get a home in Chat", "text": "Google adds an Agents section to Google Chat.", "image": {"src": "assets/art/2026-12-18-2.jpg", "thumb": "assets/art/2026-12-18-2.sm.jpg", "alt": "", "art": true}},
+        {"label": "Claude stops helping build models", "text": "Anthropic will block language model research in its next Opus.", "image": {"src": "assets/art/2026-12-18-3.jpg", "thumb": "assets/art/2026-12-18-3.sm.jpg", "alt": "", "art": true}},
+        {"label": "Claude signs in for you", "text": "Anthropic lets Claude save logins for its browser tasks.", "image": {"src": "assets/covers/2026-12-18-4.jpg", "thumb": "assets/covers/2026-12-18-4.sm.jpg", "alt": "Claude asks whether to sign in with a saved login, with Deny, Enter manually and Allow once", "credit": "Anthropic", "credit_url": "https://claude.com/changelog/saved-logins-for-browser-tasks"}}
+      ],
+      "deck": "OpenAI's voice model now sees while it talks, Google Chat gives agents their own place, Anthropic will block AI research in its next model, and Claude can sign in to sites for you."
+    },
+    {
+      "type": "daily",
       "date": "2026-12-16",
       "url": "issues/daily/2026/12/2026-12-16.html",
       "headline": "Your Claude account now signs you in to other apps",
