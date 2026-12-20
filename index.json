@@ -32,6 +32,21 @@
     },
     {
       "type": "daily",
+      "date": "2026-12-17",
+      "url": "issues/daily/2026/12/2026-12-17.html",
+      "headline": "Meta opens the voice behind Muse to every app maker",
+      "tags": ["Meta", "Mistral AI", "Anthropic", "Perplexity", "Thinking Machines Lab", "GitHub", "Cohere", "Lovable", "Amazon", "Google", "Tencent", "ByteDance", "OpenAI"],
+      "stories": [
+        {"label": "Muse's voice for any app", "text": "Meta opens Muse Realtime Voice to developers.", "image": {"src": "assets/covers/2026-12-17-0.jpg", "thumb": "assets/covers/2026-12-17-0.sm.jpg", "alt": "Abstract blue wave lines from Meta&#x27;s Muse Realtime Voice announcement", "credit": "Meta", "credit_url": "https://research.meta.ai/blog/muse-realtime-voice"}},
+        {"label": "Mistral 5 goes small", "text": "Mistral releases Mistral 5 Nano and Flash as open-weight previews.", "image": {"src": "assets/covers/2026-12-17-1.jpg", "thumb": "assets/covers/2026-12-17-1.sm.jpg", "alt": "Bar chart of Mistral 5 Nano and Flash on Mistral&#x27;s internal coding test against other models", "credit": "Mistral AI", "credit_url": "https://mistral.ai/news/mistral-5/"}},
+        {"label": "Claude agents propose biology", "text": "Anthropic publishes Claude Conjectures, a catalog of biology leads.", "image": {"src": "assets/covers/2026-12-17-2.jpg", "thumb": "assets/covers/2026-12-17-2.sm.jpg", "alt": "Diagram of one Claude conjecture about bacterial tubulins folding without a helper complex", "credit": "Anthropic", "credit_url": "https://www.anthropic.com/conjectures"}},
+        {"label": "Perplexity writes code", "text": "Perplexity launches Perplexity for Engineering, a coding agent.", "image": {"src": "assets/art/2026-12-17-3.jpg", "thumb": "assets/art/2026-12-17-3.sm.jpg", "alt": "", "art": true}},
+        {"label": "Phone apps by chat", "text": "Lovable now builds native iPhone and Android apps from a chat.", "image": {"src": "assets/covers/2026-12-17-4.jpg", "thumb": "assets/covers/2026-12-17-4.sm.jpg", "alt": "A chat prompt for a yoga studio booking app beside the finished app on two phones", "credit": "Lovable", "credit_url": "https://lovable.dev/blog/native-mobile-apps-in-lovable"}}
+      ],
+      "deck": "Mistral ships cheap open models, Claude agents publish hundreds of biology leads, Perplexity becomes a coding agent, and Lovable puts chat-built apps in the app stores."
+    },
+    {
+      "type": "daily",
       "date": "2026-12-16",
       "url": "issues/daily/2026/12/2026-12-16.html",
       "headline": "Your Claude account now signs you in to other apps",
