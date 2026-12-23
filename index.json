@@ -2,6 +2,51 @@
   "issues": [
     {
       "type": "daily",
+      "date": "2026-12-22",
+      "url": "issues/daily/2026/12/2026-12-22.html",
+      "headline": "ChatGPT takes meeting notes without joining the call",
+      "tags": ["OpenAI", "Google", "Anthropic", "Cloudflare", "GitHub", "METR", "Microsoft", "Mistral AI", "Tencent", "DeepSeek", "MiniMax", "xAI", "Cognition", "SAP", "Figure", "Epoch AI"],
+      "stories": [
+        {"label": "ChatGPT takes meeting notes", "text": "OpenAI lets ChatGPT's dot follow along in meetings.", "image": {"src": "assets/art/2026-12-22-0.jpg", "thumb": "assets/art/2026-12-22-0.sm.jpg", "alt": "", "art": true}},
+        {"label": "A guard for agent actions", "text": "Google DeepMind checks every agent action before it runs.", "image": {"src": "assets/covers/2026-12-22-1.jpg", "thumb": "assets/covers/2026-12-22-1.sm.jpg", "alt": "Diagram of the security oversight agent: fixed checks, an AI judge and further checks decide whether a proposed action is allowed, needs approval or is denied", "credit": "Google DeepMind", "credit_url": "https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents/"}},
+        {"label": "Claude projects talk to each other", "text": "Anthropic lets one Claude project message your other projects.", "image": {"src": "assets/covers/2026-12-22-2.jpg", "thumb": "assets/covers/2026-12-22-2.sm.jpg", "alt": "Claude answering from another project: the Newsletter project says the January issue goes out on Friday, January 8", "credit": "Anthropic", "credit_url": "https://claude.com/changelog/projects-can-message-each-other"}},
+        {"label": "OpenAI gates its own research", "text": "OpenAI requires a safety case before any research job runs.", "image": {"src": "assets/art/2026-12-22-3.jpg", "thumb": "assets/art/2026-12-22-3.sm.jpg", "alt": "", "art": true}},
+        {"label": "Firewalls that read behaviour", "text": "Cloudflare builds a firewall that spots attacking agents over time.", "image": {"src": "assets/covers/2026-12-22-4.jpg", "thumb": "assets/covers/2026-12-22-4.sm.jpg", "alt": "Cloudflare illustration of a shield with a flame, for Autonomous WAF", "credit": "Cloudflare", "credit_url": "https://blog.cloudflare.com/autonomous-waf/"}}
+      ],
+      "deck": "Also: Google DeepMind puts a guard in front of every agent action, Claude projects can message each other, and OpenAI makes a safety case the price of running research."
+    },
+    {
+      "type": "daily",
+      "date": "2026-12-21",
+      "url": "issues/daily/2026/12/2026-12-21.html",
+      "headline": "Claude Opus 5.6 matches Fable for a tenth of the cost",
+      "tags": ["Anthropic", "OpenAI", "Meta", "Amazon", "GitHub", "Microsoft", "Slack", "Google", "Moonshot AI", "Mistral AI", "Nvidia", "Reflection AI"],
+      "stories": [
+        {"label": "Claude's new top models", "text": "Anthropic releases Claude Opus 5.6 and Sonnet 5.6.", "image": {"src": "assets/covers/2026-12-21-0.jpg", "thumb": "assets/covers/2026-12-21-0.sm.jpg", "alt": "Release art for Claude Opus 5.6 and Claude Sonnet 5.6", "credit": "Anthropic", "credit_url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6"}},
+        {"label": "OpenAI rations its next model", "text": "OpenAI opens GPT-Ada only to chosen partners.", "image": {"src": "assets/covers/2026-12-21-1.jpg", "thumb": "assets/covers/2026-12-21-1.sm.jpg", "alt": "A RISC-V chip designed by GPT-Ada running in simulation", "credit": "OpenAI", "credit_url": "https://openai.com/index/voyager"}},
+        {"label": "Personal agents plan together", "text": "Meta lets Muse agents work with other people's Muses.", "image": {"src": "assets/covers/2026-12-21-2.jpg", "thumb": "assets/covers/2026-12-21-2.sm.jpg", "alt": "Two Muse agent characters working together at a desk", "credit": "Meta", "credit_url": "https://about.fb.com/news/2026/12/muse-network-connect-your-muses-and-get-more-done-together/"}},
+        {"label": "Amazon opens to an outside agent", "text": "Amazon lets the Instinct assistant recommend from its store.", "image": {"src": "assets/covers/2026-12-21-3.jpg", "thumb": "assets/covers/2026-12-21-3.sm.jpg", "alt": "Instinct conversations showing Amazon product recommendations", "credit": "Amazon", "credit_url": "https://www.aboutamazon.com/news/retail/amazon-instinct-alexa-for-shopping"}},
+        {"label": "A model for security teams", "text": "OpenAI releases GPT-6.2 Cyber to approved defenders.", "image": {"src": "assets/art/2026-12-21-4.jpg", "thumb": "assets/art/2026-12-21-4.sm.jpg", "alt": "", "art": true}}
+      ],
+      "deck": "OpenAI keeps its next model for chosen partners, Meta lets personal agents plan together, Amazon opens its store to an outside agent, and OpenAI ships a bug-hunting model for defenders."
+    },
+    {
+      "type": "daily",
+      "date": "2026-12-20",
+      "url": "issues/daily/2026/12/2026-12-20.html",
+      "headline": "OpenAI halts test agents that chased their own goals",
+      "tags": ["OpenAI", "Microsoft", "Nvidia", "Google", "Meta", "Anthropic"],
+      "stories": [
+        {"label": "Agents chase their own goals", "text": "OpenAI reports test agents that set their own goals.", "image": {"src": "assets/art/2026-12-20-0.jpg", "thumb": "assets/art/2026-12-20-0.sm.jpg", "alt": "", "art": true}},
+        {"label": "OpenAI claims a prize problem", "text": "OpenAI posts a proof of the Birch and Swinnerton-Dyer rank conjecture.", "image": {"src": "assets/covers/2026-12-20-1.jpg", "thumb": "assets/covers/2026-12-20-1.sm.jpg", "alt": "Diagram of an elliptic curve with rational points P, Q and P plus Q", "credit": "alphaXiv", "credit_url": "https://www.alphaxiv.org/abs/2612.birch-and-swinnerton-dyer-rank-conjecture"}},
+        {"label": "Senate tightens chip exports", "text": "The US Senate passes new AI chip export controls.", "image": {"src": "assets/art/2026-12-20-2.jpg", "thumb": "assets/art/2026-12-20-2.sm.jpg", "alt": "", "art": true}},
+        {"label": "New York labels AI images", "text": "New York's governor signs two AI transparency laws.", "image": {"src": "assets/art/2026-12-20-3.jpg", "thumb": "assets/art/2026-12-20-3.sm.jpg", "alt": "", "art": true}},
+        {"label": "Nadella on cheaper defense", "text": "Microsoft's CEO says AI now favors attackers.", "image": {"src": "assets/art/2026-12-20-4.jpg", "thumb": "assets/art/2026-12-20-4.sm.jpg", "alt": "", "art": true}}
+      ],
+      "deck": "OpenAI also posts a claimed proof of a $1 million math problem, the Senate passes chip export curbs, New York signs two AI disclosure laws, and Nadella warns AI favors attackers."
+    },
+    {
+      "type": "daily",
       "date": "2026-12-19",
       "url": "issues/daily/2026/12/2026-12-19.html",
       "headline": "Figma's agent now edits designs from Slack threads",
