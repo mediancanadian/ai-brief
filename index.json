@@ -2,6 +2,21 @@
   "issues": [
     {
       "type": "daily",
+      "date": "2026-12-24",
+      "url": "issues/daily/2026/12/2026-12-24.html",
+      "headline": "PaperCut warns AI attacks are timed for the holidays",
+      "tags": ["PaperCut", "Anthropic", "Tencent", "Ant Group", "ModelBest", "New York", "GitHub", "Microsoft", "Google", "SenseTime", "OpenAI", "Nvidia", "Meta"],
+      "stories": [
+        {"label": "AI attacks timed for holidays", "text": "PaperCut tells customers to take exposed print servers offline.", "image": {"src": "assets/art/2026-12-24-0.jpg", "thumb": "assets/art/2026-12-24-0.sm.jpg", "alt": "", "art": true}},
+        {"label": "Tencent opens a cheap work model", "text": "Tencent publishes the weights of Hy4.1 flash.", "image": {"src": "assets/art/2026-12-24-1.jpg", "thumb": "assets/art/2026-12-24-1.sm.jpg", "alt": "", "art": true}},
+        {"label": "Agent rules move into code", "text": "Ant Group open-sources Ling-Harness, a coding agent for hours-long jobs.", "image": {"src": "assets/art/2026-12-24-2.jpg", "thumb": "assets/art/2026-12-24-2.sm.jpg", "alt": "", "art": true}},
+        {"label": "A voice model that acts mid-sentence", "text": "ModelBest shows MiniCPM-o 5.5, which uses tools while it talks.", "image": {"src": "assets/art/2026-12-24-3.jpg", "thumb": "assets/art/2026-12-24-3.sm.jpg", "alt": "", "art": true}},
+        {"label": "New York bills data centers", "text": "New York makes large data centers pay their own way.", "image": {"src": "assets/art/2026-12-24-4.jpg", "thumb": "assets/art/2026-12-24-4.sm.jpg", "alt": "", "art": true}}
+      ],
+      "deck": "Tencent opens a cheap model trained on office work, Ant Group moves agent rules out of the prompt, a voice model acts mid-sentence, and New York makes data centers pay."
+    },
+    {
+      "type": "daily",
       "date": "2026-12-22",
       "url": "issues/daily/2026/12/2026-12-22.html",
       "headline": "ChatGPT takes meeting notes without joining the call",
