@@ -2,6 +2,64 @@
   "issues": [
     {
       "type": "daily",
+      "date": "2026-12-28",
+      "url": "issues/daily/2026/12/2026-12-28.html",
+      "headline": "China's big four close stand-alone agent builders",
+      "tags": ["Baidu", "Tencent", "Alibaba", "ByteDance", "Anthropic", "OpenAI", "Reflection AI", "Meta", "Amazon", "Nvidia", "Postman", "vLLM", "FastAPI", "Dexmal", "OpenSSH", "Safe Superintelligence"],
+      "stories": [
+        {"label": "Agent builders fold into apps", "text": "Baidu, Tencent, Alibaba and ByteDance shut or shrink their DIY agent platforms.", "image": {"src": "assets/art/2026-12-28-0.jpg", "thumb": "assets/art/2026-12-28-0.sm.jpg", "alt": "", "art": true}},
+        {"label": "Claude's hidden test, explained", "text": "Anthropic ends a fraud test that profiled some users' computers.", "image": {"src": "assets/art/2026-12-28-1.jpg", "thumb": "assets/art/2026-12-28-1.sm.jpg", "alt": "", "art": true}},
+        {"label": "iPhone apps from Codex", "text": "OpenAI lets Codex Cloud preview iPhone and iPad apps in a browser.", "image": {"src": "assets/art/2026-12-28-2.jpg", "thumb": "assets/art/2026-12-28-2.sm.jpg", "alt": "", "art": true}},
+        {"label": "Beam on half the GPUs", "text": "Reflection halves the GPUs needed to run its open Beam 1.0 model.", "image": {"src": "assets/art/2026-12-28-3.jpg", "thumb": "assets/art/2026-12-28-3.sm.jpg", "alt": "", "art": true}},
+        {"label": "Muse's terms challenged", "text": "A German consumer group sends Meta a legal warning over Muse's terms.", "image": {"src": "assets/art/2026-12-28-4.jpg", "thumb": "assets/art/2026-12-28-4.sm.jpg", "alt": "", "art": true}}
+      ],
+      "deck": "Anthropic spells out what its hidden Claude test collected, Codex previews iPhone apps in a browser, an open model needs half the GPUs, and a German group challenges Meta's Muse."
+    },
+    {
+      "type": "daily",
+      "date": "2026-12-27",
+      "url": "issues/daily/2026/12/2026-12-27.html",
+      "headline": "Google blocks Gemini from helping break encryption",
+      "tags": ["Google", "OpenAI", "Anthropic", "Tencent", "Mistral AI", "Ant Group", "DeepSeek", "Huawei", "Oracle", "Nvidia"],
+      "stories": [
+        {"label": "Gemini refuses to break encryption", "text": "Google adds safeguards so Gemini turns down attacks on encryption.", "image": {"src": "assets/art/2026-12-27-0.jpg", "thumb": "assets/art/2026-12-27-0.sm.jpg", "alt": "", "art": true}},
+        {"label": "AI proves the full BSD conjecture", "text": "OpenAI posts a proof of the full Birch and Swinnerton-Dyer conjecture.", "image": {"src": "assets/art/2026-12-27-1.jpg", "thumb": "assets/art/2026-12-27-1.sm.jpg", "alt": "", "art": true}},
+        {"label": "Claude Desktop checked devices", "text": "Anthropic turns off a hidden device check in Claude Desktop.", "image": {"src": "assets/art/2026-12-27-2.jpg", "thumb": "assets/art/2026-12-27-2.sm.jpg", "alt": "", "art": true}},
+        {"label": "One gateway for agents", "text": "Tencent Cloud puts models, tools and agents behind one gateway.", "image": {"src": "assets/art/2026-12-27-3.jpg", "thumb": "assets/art/2026-12-27-3.sm.jpg", "alt": "", "art": true}},
+        {"label": "Mistral's agent workspaces breached", "text": "Mistral tells Vibe users an outsider got into some sandboxes.", "image": {"src": "assets/art/2026-12-27-4.jpg", "thumb": "assets/art/2026-12-27-4.sm.jpg", "alt": "", "art": true}}
+      ],
+      "deck": "Also: a whole Millennium Prize Problem gets a machine proof, Anthropic switches off a hidden check in Claude Desktop, and Mistral reports a break-in at its coding agent."
+    },
+    {
+      "type": "daily",
+      "date": "2026-12-26",
+      "url": "issues/daily/2026/12/2026-12-26.html",
+      "headline": "Vercel's gateway now picks the model for each request",
+      "tags": ["Vercel", "Kingdee", "Yonyou", "Ant Group", "Apple", "Google", "GitHub", "Anthropic", "DeepSeek", "Alibaba", "Mistral AI", "China Unicom", "BBVA", "Perplexity", "OpenAI", "Figma"],
+      "stories": [
+        {"label": "Vercel picks the model per request", "text": "Vercel lets AI Gateway choose a model for each request.", "image": {"src": "assets/covers/2026-12-26-0.jpg", "thumb": "assets/covers/2026-12-26-0.sm.jpg", "alt": "Auto Routing banner from Vercel: one request fanning out to several model makers", "credit": "Vercel", "credit_url": "https://vercel.com/changelog/auto-routing-now-available-on-ai-gateway"}},
+        {"label": "China's payment firms hacked", "text": "Hackers reportedly used AI to raid bank links at over 50 Chinese payment firms.", "image": {"src": "assets/art/2026-12-26-1.jpg", "thumb": "assets/art/2026-12-26-1.sm.jpg", "alt": "", "art": true}},
+        {"label": "A large open model from Ant", "text": "Ant Group's inclusionAI releases Ling-3.3-flash under the MIT license.", "image": {"src": "assets/art/2026-12-26-2.jpg", "thumb": "assets/art/2026-12-26-2.sm.jpg", "alt": "", "art": true}},
+        {"label": "Phones need updates more often", "text": "Apple and Google ship record numbers of security fixes.", "image": {"src": "assets/art/2026-12-26-3.jpg", "thumb": "assets/art/2026-12-26-3.sm.jpg", "alt": "", "art": true}}
+      ],
+      "deck": "Hackers used AI on the bank links of Chinese payment firms, Ant Group gives away a large open model, and AI-found flaws mean more phone updates."
+    },
+    {
+      "type": "daily",
+      "date": "2026-12-25",
+      "url": "issues/daily/2026/12/2026-12-25.html",
+      "headline": "Amazon weighs letting OpenAI and Meta agents shop",
+      "tags": ["Amazon", "OpenAI", "Meta", "Google", "Anthropic", "xAI", "Baidu", "Frontier Model Forum", "Microsoft", "Sakana AI", "Nvidia", "LangChain"],
+      "stories": [
+        {"label": "Shopping agents at Amazon's door", "text": "Amazon reportedly talks to OpenAI and Meta about shopping agents.", "image": {"src": "assets/art/2026-12-25-0.jpg", "thumb": "assets/art/2026-12-25-0.sm.jpg", "alt": "", "art": true}},
+        {"label": "Hackers ran on US assistants", "text": "North Korean hackers used Gemini, ChatGPT, Claude and Grok to steal crypto.", "image": {"src": "assets/art/2026-12-25-1.jpg", "thumb": "assets/art/2026-12-25-1.sm.jpg", "alt": "", "art": true}},
+        {"label": "A work agent that starts tasks", "text": "Baidu launches Xiaoda, an assistant that moves work forward unasked.", "image": {"src": "assets/art/2026-12-25-2.jpg", "thumb": "assets/art/2026-12-25-2.sm.jpg", "alt": "", "art": true}},
+        {"label": "Outside checks for AI makers", "text": "AI makers set a year-end date for outside safety assessments.", "image": {"src": "assets/art/2026-12-25-3.jpg", "thumb": "assets/art/2026-12-25-3.sm.jpg", "alt": "", "art": true}}
+      ],
+      "deck": "North Korean hackers ran their thefts on four US assistants, Baidu's new agent acts before anyone asks, and AI makers promise outside safety checks by December 31."
+    },
+    {
+      "type": "daily",
       "date": "2026-12-24",
       "url": "issues/daily/2026/12/2026-12-24.html",
       "headline": "PaperCut warns AI attacks are timed for the holidays",
@@ -14,6 +72,21 @@
         {"label": "New York bills data centers", "text": "New York makes large data centers pay their own way.", "image": {"src": "assets/art/2026-12-24-4.jpg", "thumb": "assets/art/2026-12-24-4.sm.jpg", "alt": "", "art": true}}
       ],
       "deck": "Tencent opens a cheap model trained on office work, Ant Group moves agent rules out of the prompt, a voice model acts mid-sentence, and New York makes data centers pay."
+    },
+    {
+      "type": "daily",
+      "date": "2026-12-23",
+      "url": "issues/daily/2026/12/2026-12-23.html",
+      "headline": "China's Z.ai opens its top model for anyone to run",
+      "tags": ["Zhipu AI", "OpenAI", "Microsoft", "Factory", "Thinking Machines Lab", "Anthropic", "Cohere", "Palo Alto Networks", "Amazon", "Cloudflare", "Atlassian", "Vercel", "Tencent", "Google", "Perplexity", "Fermion Research"],
+      "stories": [
+        {"label": "An open model with a catch", "text": "Z.ai publishes the weights of GLM-5.4, its top model.", "image": {"src": "assets/art/2026-12-23-0.jpg", "thumb": "assets/art/2026-12-23-0.sm.jpg", "alt": "", "art": true}},
+        {"label": "Altman asks for an AI regulator", "text": "OpenAI's CEO proposes a federal agency for the most powerful AI.", "image": {"src": "assets/art/2026-12-23-1.jpg", "thumb": "assets/art/2026-12-23-1.sm.jpg", "alt": "", "art": true}},
+        {"label": "What attackers tell their agents", "text": "Microsoft reads attackers' own chats with their AI agents.", "image": {"src": "assets/covers/2026-12-23-2.jpg", "thumb": "assets/covers/2026-12-23-2.sm.jpg", "alt": "Chart of a reported database export from an attack: 9.4 million customer records and 7.9 million beneficiary records among 19.25 million rows", "credit": "Microsoft", "credit_url": "https://www.microsoft.com/en-us/security/blog/2026/12/23/behind-the-prompts-what-agentic-attackers-own-conversations-reveal/"}},
+        {"label": "ChatGPT and Codex make sound", "text": "OpenAI adds sound generation to ChatGPT and Codex.", "image": {"src": "assets/art/2026-12-23-3.jpg", "thumb": "assets/art/2026-12-23-3.sm.jpg", "alt": "", "art": true}},
+        {"label": "Coding agents leave the code", "text": "Factory buys Composite so its Droids can work in any app.", "image": {"src": "assets/art/2026-12-23-4.jpg", "thumb": "assets/art/2026-12-23-4.sm.jpg", "alt": "", "art": true}}
+      ],
+      "deck": "Also: Sam Altman asks for a federal AI regulator, Microsoft reads attackers' chats with their agents, ChatGPT makes sound, and Factory buys computer use."
     },
     {
       "type": "daily",
