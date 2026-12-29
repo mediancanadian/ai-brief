@@ -371,7 +371,7 @@
       font-style: italic; display: block;
     }
   </style>
-<!-- family:css --><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300..600&display=swap"><link rel="stylesheet" href="../../../../assets/family/family.css?v=ff8738a5d6"><!-- /family:css -->
+<!-- family:css --><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300..600&display=swap"><link rel="stylesheet" href="../../../../assets/family/family.css?v=5d4d243699"><!-- /family:css -->
 </head>
 <body>
 <!-- family:header -->
@@ -420,7 +420,7 @@
                 <li><strong>Rolling out</strong> on Gemini Carbon and Neon: it refuses to break widely used encryption, weaken the maths it rests on, or <mark class="hl">narrow gaps between complexity classes</mark> that bear on it.</li>
                 <li><strong>Still allowed</strong>: moving code to post-quantum encryption, security reviews and textbook study; Google will also tighten its Prohibited Use Policy.</li>
               </ul>
-              <div class="story-take"><span class="take-label">Why it matters</span>Anthropic set the same rule for Claude on December 8, so two of the largest model makers now treat new attacks on encryption the way they treat weapons work. Google's version reaches into pure maths: some questions in complexity theory are off limits too, and Google admits the guardrails will sometimes refuse legitimate requests. If your product does security work or maths research on these models, test those prompts now and keep a second model ready.</div>
+              <div class="story-take"><span class="take-label">Why it matters</span><ul class="take-points"><li><strong>Two labs, one rule:</strong> Anthropic set the same rule for Claude on December 8. Two of the largest model makers now treat new attacks on encryption like weapons work.</li><li><strong>Google goes further:</strong> some questions in complexity theory are off limits too. Google admits the guardrails will sometimes refuse legitimate requests.</li><li><strong>If you do security or maths work:</strong> test those prompts now and keep a second model ready.</li></ul></div>
             </div>
           </div>
 
@@ -435,7 +435,7 @@
                 <li><strong>Posted</strong> December 25: eight new papers, led by a proof for every abelian variety over a number field, six days after the <mark class="hl">rank-only result</mark> of December 19.</li>
                 <li><strong>Unreviewed</strong>: no outside mathematician has checked either proof yet; four of the papers build a new theory the model needed along the way.</li>
               </ul>
-              <div class="story-take"><span class="take-label">Why it matters</span>Going from the partial result to the whole conjecture took six days and required new theory, work that has usually taken a field of mathematicians years. Checking it is now the slow step, and nobody outside OpenAI has done that yet. For anyone building research or analysis products, the scarce part is moving from producing an answer to showing it is right, so tools that help people check a machine's work are where the next demand sits.</div>
+              <div class="story-take"><span class="take-label">Why it matters</span><ul class="take-points"><li><strong>The speed:</strong> going from the partial result to the whole conjecture took six days and needed new theory. That work has usually taken a field of mathematicians years.</li><li><strong>The slow step now:</strong> checking it. Nobody outside OpenAI has done that yet.</li><li><strong>For research products:</strong> the scarce part moves from producing an answer to showing it is right. Tools that help people check a machine's work are where demand goes next.</li></ul></div>
             </div>
           </div>
 
@@ -450,7 +450,7 @@
                 <li><strong>The test</strong>: a server switch ran it on some accounts to catch resellers; a teardown found it could gather <mark class="hl">136 details</mark>, from machine specs to network setup and key-press counts.</li>
                 <li><strong>Off</strong> since the teardown spread: Anthropic's Addy Osmani says it did not read chats; Anthropic has not confirmed the 136 figure.</li>
               </ul>
-              <div class="story-take"><span class="take-label">Why it matters</span>A desktop agent needs deep access to a computer to do its job, which is why a silent check by the same app alarms people: users learned of it from a teardown, and Anthropic explained it only afterwards. Anthropic asks people to let Claude click and type on their machines, so doubts about hidden data collection cost it more than they would cost a chat app. If you ship an agent that runs on users' computers, publish what it collects before someone takes it apart to find out.</div>
+              <div class="story-take"><span class="take-label">Why it matters</span><ul class="take-points"><li><strong>Why it alarmed people:</strong> a desktop agent needs deep access to a computer, so a silent check by the same app feels worse. Users learned of it from a teardown, and Anthropic explained only afterwards.</li><li><strong>Why it costs Anthropic more:</strong> it asks people to let Claude click and type on their machines. Doubts about hidden data collection hurt it more than a chat app.</li><li><strong>If you ship a desktop agent:</strong> publish what it collects before someone takes it apart to find out.</li></ul></div>
             </div>
           </div>
 
@@ -465,7 +465,7 @@
                 <li><strong>Released</strong> globally December 23: one place to set sign-in, permissions and traffic rules for model calls, MCP tools and handoffs between agents, plus a registry of agents and skills.</li>
                 <li><strong>Routing</strong>: picks a model by intent and request length, sends requests naming contracts or projects to a private model, and converts between <mark class="hl">OpenAI and Anthropic API formats</mark>.</li>
               </ul>
-              <div class="story-take"><span class="take-label">Why it matters</span>A company running many agents has the problem it once had with many small services: nobody can see who called what, or what it cost. Tencent treats every model call, tool call and handoff as traffic through one checkpoint that holds the keys, the cost per department and the audit trail. The checkpoint is the part a company wires in for years while the models behind it change every few months, so whoever owns the gateway keeps the customer.</div>
+              <div class="story-take"><span class="take-label">Why it matters</span><ul class="take-points"><li><strong>The old problem, again:</strong> a company running many agents has the trouble it once had with many small services. Nobody can see who called what, or what it cost.</li><li><strong>Tencent's answer:</strong> every model call, tool call and handoff passes one checkpoint that holds the keys, the cost per department and the audit trail.</li><li><strong>Who wins:</strong> companies wire in the checkpoint for years while the models behind it change every few months. Whoever owns the gateway keeps the customer.</li></ul></div>
             </div>
           </div>
 
@@ -480,7 +480,7 @@
                 <li><strong>Affected</strong>: a limited number of the temporary cloud workspaces Vibe Code and Vibe Work run tasks in, created on November 3 and 4; users heard on December 24, <mark class="hl">50 days later</mark>.</li>
                 <li><strong>At risk</strong>: Mistral cannot say what was copied; it may include GitHub source code, uploaded files and session history, so users must replace stored keys and passwords.</li>
               </ul>
-              <div class="story-take"><span class="take-label">Why it matters</span>A coding agent's workspace holds what a company guards most: its code, its keys and a record of what its engineers were working on. Mistral says it stopped the access within hours, yet it still cannot tell customers what left. If you hand repositories and tokens to a cloud agent, give it short-lived keys that work for one task only, and count how quickly a vendor can say what was touched as part of choosing one.</div>
+              <div class="story-take"><span class="take-label">Why it matters</span><ul class="take-points"><li><strong>What sits in that workspace:</strong> what a company guards most: its code, its keys and a record of what its engineers were working on.</li><li><strong>The gap:</strong> Mistral says it stopped the access within hours, yet it still cannot tell customers what left.</li><li><strong>If you use cloud coding agents:</strong> give them short-lived keys that work for one task only. Count how fast a vendor can say what was touched when you choose one.</li></ul></div>
             </div>
           </div>
 

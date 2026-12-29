@@ -384,3 +384,7 @@ body strong, body b, .story-facts strong, .also-item strong, .take-label, mark.h
    grey bar on the left. Only issues built from November 13 on carry the class, so sent issues keep their look. */
 .research-take.research-take--bar { border: 0 !important; border-left: 3px solid var(--mcf-line-mid) !important; padding: 2px 0 2px 12px !important; margin-top: 10px !important; color: var(--mcf-ink) !important; }
 .research-take.research-take--bar .take-label { display: block !important; margin: 0 0 2px !important; font-weight: 600 !important; }
+/* Why it matters as short points (Shashank, December 29, 2026: "wall of text") */
+.story-take .take-points { list-style: none !important; margin: 0 !important; padding: 0 !important; }
+.story-take .take-points li { margin: 0 0 10px !important; padding: 0 !important; }
+.story-take .take-points li:last-child { margin-bottom: 0 !important; }
